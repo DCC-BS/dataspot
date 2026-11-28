@@ -488,6 +488,12 @@ Dataset:
               group: OGD
               order: 90
               cardinality: MANY
+          customFunctions:
+            openInDatenportal:
+              label: Datensatz im Datenportal anschauen
+              title: "Diesen Datensatz im Datenportal (https://data.bs.ch) anschauen"
+              icon: cart-shopping
+              href: https://data.bs.ch/explore/assets/${this.odsDataportalId}/view/
 
 ## GEO ##
         GEO:
