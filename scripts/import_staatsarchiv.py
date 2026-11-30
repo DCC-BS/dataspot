@@ -1,20 +1,9 @@
-#!/usr/bin/env python3
-"""
-List the direct sub-folders of a record in the Staatsarchiv Basel-Stadt
-catalogue, with folder name, parent folder name and description (rico:history),
-and save them to a JSON file.
-
-Usage:
-    python dls_children.py 548575
-    python dls_children.py 548575 -o children.json
-
-Only the Python standard library is used.
-"""
-
 import argparse
 import json
 import urllib.parse
 import urllib.request
+import logging
+from src.clients.dnk_client import DNKClient
 
 ENDPOINT = "https://ld.bs.ch/query"
 
@@ -29,7 +18,20 @@ SELECT ?rec ?title ?parentTitle ?history WHERE {
 ORDER BY ?title
 """
 
+# TOOD: Future-proof me by only defining the UUID
+ROOT_PATH = "Regierung und Verwaltung/Präsidialdepartement/Abteilung Kultur"
+TOP_COLLECTION = "Staatsarchiv"
+
 # Note: id for base folder is 548575
+
+# Logging configuration
+# TODO: Not sure how we want to implement logging so that it works system-wide
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
+
+# TODO:
+# - vorherigen inhalt wieder herstellen (ups)
+# - verlinkung etc hinzufügen?
 
 
 # extracts the forst level of subfolders of the staatsarchiv folder structure via SPARQL endpoint
@@ -47,8 +49,48 @@ def run_query() -> list[dict]:
     with urllib.request.urlopen(req, timeout=60) as resp:
         return json.load(resp)["results"]["bindings"]
 
+def build_upload_structure(query_result: list[dict]) -> list[dict]:
+    top_path = f"{ROOT_PATH}/{TOP_COLLECTION}"
+     
+    collections = []   # path -> entry (dict keeps insertion order, no duplicates)
+    
+    collections.append({
+        "_type": "Collection",
+        "label": TOP_COLLECTION,
+        "inCollection": ROOT_PATH,
+    })
+
+    for result in query_result:
+        collections.append({
+            "_type": "Collection",
+            "label": result.get("name"),
+            "inCollection": top_path,
+            "description": result.get("description"),
+        })
+
+    with open("collections.json", "w", encoding="utf-8") as f:
+        json.dump(collections, f, ensure_ascii=False, indent=2)
+
+    return collections
+    
+
+def upload_to_dataspot(assets: list[dict], status: str, client):
+
+    logger.info("Uploading now")
+
+    client.bulk_create_or_update_assets(
+        scheme_name=client.scheme_name,
+        data=assets,
+        operation="REPLACE",
+        status = status
+    )
+
 
 def main():
+
+    logger.info("--- ETL Process Start: Staatsarchiv -> Data Catalog ---")
+    
+    client = DNKClient()
 
     rows = run_query()
 
@@ -66,12 +108,15 @@ def main():
             if entry[key] is None and var in r:
                 entry[key] = r[var]["value"]
 
-    result = list(folders.values())
-    out = f"children_548575.json"
-    with open(out, "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
-    print(f"Saved {len(result)} folder(s) to {out}")
+    result = build_upload_structure(list(folders.values()))
+    upload_to_dataspot(result, "PUBLISHED", client)
 
 
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(filename)s:%(lineno)d %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+        force=True,
+        )
     main()
