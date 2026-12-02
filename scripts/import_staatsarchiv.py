@@ -9,18 +9,22 @@ ENDPOINT = "https://ld.bs.ch/query"
 
 QUERY = """
 PREFIX rico: <https://www.ica.org/standards/RiC/ontology#>
-SELECT ?rec ?title ?parentTitle ?history WHERE {
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?rec ?title ?parentTitle ?history ?identifier ?website ?lodId WHERE {
   ?rec rico:isDirectlyIncludedIn <https://ld.bs.ch/ais/Record/548575> .
   OPTIONAL { ?rec rico:title ?title }
   OPTIONAL { <https://ld.bs.ch/ais/Record/548575> rico:title ?parentTitle }
   OPTIONAL { ?rec rico:history ?history }
+  OPTIONAL { ?rec rico:identifier ?identifier }
+  OPTIONAL { ?rec rdfs:seeAlso ?website }
+  BIND(STRAFTER(STR(?rec), "/Record/") AS ?lodId)
 }
 ORDER BY ?title
 """
 
 # TOOD: Future-proof me by only defining the UUID
-ROOT_PATH = "Regierung und Verwaltung/Präsidialdepartement/Abteilung Kultur"
-TOP_COLLECTION = "Staatsarchiv"
+ROOT_PATH = "Regierung und Verwaltung/Präsidialdepartement/Abteilung Kultur/Staatsarchiv"
+TOP_COLLECTION = "Archivplan"
 
 # Note: id for base folder is 548575
 
@@ -31,10 +35,9 @@ logger = logging.getLogger(__name__)
 
 # TODO:
 # - vorherigen inhalt wieder herstellen (ups)
-# - verlinkung etc hinzufügen?
 
 
-# extracts the forst level of subfolders of the staatsarchiv folder structure via SPARQL endpoint
+# extracts the first level of subfolders of the staatsarchiv folder structure via SPARQL endpoint
 def run_query() -> list[dict]:
     data = urllib.parse.urlencode({"query": QUERY}).encode()
     req = urllib.request.Request(
@@ -65,7 +68,13 @@ def build_upload_structure(query_result: list[dict]) -> list[dict]:
             "_type": "Collection",
             "label": result.get("name"),
             "inCollection": top_path,
+            "stereotype" : "stateArchive",
             "description": result.get("description"),
+            "title": result.get("identifier"),
+            "stateArchiveId" : result.get("lodId"),
+            "stateArchiveLink" : result.get("website"),
+            "linkedOpenDataLink" : result.get("rec"),
+            "readOnly" : True
         })
 
     with open("collections.json", "w", encoding="utf-8") as f:
@@ -99,12 +108,21 @@ def main():
     for r in rows:
         uri = r["rec"]["value"]
         entry = folders.setdefault(uri, {
-            "id": uri.rsplit("/", 1)[-1],
+            "rec": uri,
+            "lodId": uri.rsplit("/", 1)[-1],
             "name": None,
             "parent_name": None,
             "description": None,
+            "identifier": None,
+            "website": None,
         })
-        for key, var in (("name", "title"), ("parent_name", "parentTitle"), ("description", "history")):
+        for key, var in (
+            ("name", "title"),
+            ("parent_name", "parentTitle"),
+            ("description", "history"),
+            ("identifier", "identifier"),
+            ("website", "website"),
+        ):
             if entry[key] is None and var in r:
                 entry[key] = r[var]["value"]
 
