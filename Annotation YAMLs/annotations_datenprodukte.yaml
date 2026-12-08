@@ -206,6 +206,39 @@ Dataset:
       label: Datenprodukttyp
       title: Der Datenprodukttyp unterstützt verschiedene Anwendungsfälle und bestimmt damit den Umfang der Metadatenfelder.
       literals:
+        FILE:
+          label: Datei
+          icon: file
+          order: 30
+          customProperties:
+            format:
+              label: Format
+              order: 500
+              layout:
+                align: start
+              literals:
+                XLSX:
+                  label: Excel-Arbeitsmappe
+                  title: "Ein Excel-Dokument mit Erweiterung *.xlsx oder *.xls"
+                  order: 10
+                DOCX:
+                  label: Word-Dokument
+                  title: "Ein Word-Dokument mit Erweiterung *.docx oder *.doc"
+                  order: 15
+                PDF:
+                  label: PDF-Dokument
+                  title: "Ein PDF-Dokument mit Erweiterung *.pdf"
+                  order: 30
+                CSV:
+                  label: CSV-Datei
+                  title: "Eine tabellarische Textdatei mit Erweiterung *.csv, *.tsv, ..."
+                  order: 50
+            filename:
+              label: Dateiname
+              title: "Der exakte Name der Datei, inkl. Dateinamenerweiterung (z.B. data.xlsx)"
+              order: 501
+              layout:
+                align: end
         API:
           label: API
           title: Programmierschnittstelle (application programming interface)
