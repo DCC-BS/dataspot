@@ -199,7 +199,7 @@ class DatasetCompositionHandler(BaseDataspotHandler):
             type_name = parts[-1]
             
             # Build path to datatype
-            dtype_endpoint = f"/rest/{config.database_name}/schemes/{config.datatype_scheme_name}/datatypes/{type_name}"
+            dtype_endpoint = f"/rest/{config.database_name}/schemes/{config.datatype_technical_scheme_name}/datatypes/{type_name}"
             
             # Get datatype UUID
             response = self.client._get_asset(dtype_endpoint)
@@ -528,7 +528,7 @@ class DatasetCompositionHandler(BaseDataspotHandler):
         type_name = parts[-1]
         
         # Build path to datatype
-        dtype_endpoint = f"/rest/{config.database_name}/schemes/{config.datatype_scheme_name}/datatypes/{type_name}"
+        dtype_endpoint = f"/rest/{config.database_name}/schemes/{config.datatype_technical_scheme_name}/datatypes/{type_name}"
         
         # Get datatype UUID
         response = self.client._get_asset(dtype_endpoint)
