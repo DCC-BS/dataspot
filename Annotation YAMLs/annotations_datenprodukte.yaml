@@ -19,15 +19,18 @@ Dataset:
       label: Geodaten
       order: 50
       icon: location-dot
+      defaultState: open
     OGD:
       label: OGD
       order: 60
       icon: globe
+      defaultState: open
     I14Y:
       label: I14Y
       title: Metadaten, welche explizit für die Veröffentlichung auf i14y.admin.ch erfasst werden können
       order: 70
       icon: folder-plus
+      defaultState: closed
 
   properties:
     label:
