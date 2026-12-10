@@ -132,38 +132,44 @@ Collection:
       label: In Datenprodukte öffnen
       title: Dieselbe Organisationseinheit im Modell Datenprodukte öffnen
       icon: box-isometric-tape
-      order: 1
+      order: 2
+      favorite: true
       href: "https://datenkatalog.bs.ch/web/${this.db}/collections/${this.dnkCollectionUuid}"
     openInFdm:
       label: In Fachdaten öffnen
       title: Dieselbe Organisationseinheit im Modell Fachdaten öffnen
       icon: database
       order: 3
+      favorite: true
       href: "https://datenkatalog.bs.ch/web/${this.db}/collections/${this.fdmCollectionUuid}"
     openInRdm:
       label: In Referenzdaten öffnen
       title: Dieselbe Organisationseinheit im Modell Referenzdaten öffnen
       icon: square-list
       order: 4
+      favorite: true
       href: "https://datenkatalog.bs.ch/web/${this.db}/collections/${this.rdmCollectionUuid}"
     openInKv:
       label: In Kennzahlen öffnen
       title: Dieselbe Organisationseinheit im Modell Kennzahlen öffnen
       icon: chart-mixed
       order: 8
+      favorite: true
       href: "https://datenkatalog.bs.ch/web/${this.db}/collections/${this.kvCollectionUuid}"
-    openInSk:
-      label: In Systeme öffnen
-      title: Dieselbe Organisationseinheit im Modell Systeme öffnen
-      icon: server
-      order: 12
-      href: "https://datenkatalog.bs.ch/web/${this.db}/collections/${this.skCollectionUuid}"
     openInTdm:
       label: In Datenbankobjekte öffnen
       title: Dieselbe Organisationseinheit im Modell Datenbankobjekte öffnen
       icon: solid-database
       order: 11
+      favorite: true
       href: "https://datenkatalog.bs.ch/web/${this.db}/collections/${this.tdmCollectionUuid}"
+    openInSk:
+      label: In Systeme öffnen
+      title: Dieselbe Organisationseinheit im Modell Systeme öffnen
+      icon: server
+      order: 12
+      favorite: true
+      href: "https://datenkatalog.bs.ch/web/${this.db}/collections/${this.skCollectionUuid}"
 
 #020 - HERKUNFT VON
 Derivation:
@@ -225,6 +231,7 @@ Asset:
       label: Feedback zum Datenkatalog geben
       title: Schicke eine E-Mail mit Feedback zum Datenkatalog an das DCC Data Competence Center
       icon: envelope
+      order: 1
       href: 'mailto:dcc@bs.ch?subject=Feedback zum Datenkatalog&body=Guten%20Tag%0D%0AIch%20möchte%20Feedback%20zu%20"${this.label}"%20(https://datenkatalog.bs.ch/web/${this.db}/assets/${this.id}/)%20geben:%0D%0A%0D%0A[Feedback%20einfügen]%0D%0A%0D%0AFreundliche%20Grüsse%0D%0A'
   properties:
     readOnly:
