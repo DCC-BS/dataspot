@@ -203,6 +203,12 @@ Dataset:
           label: niemals
           title: Die Daten werden niemals aktualisiert
           order: 39
+    synonyms:
+      layout:
+        hidden: true
+    identifier:
+      layout:
+        hidden: true
 
 ## DATENPRODUKT-TYP ##
     stereotype:
