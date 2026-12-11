@@ -929,7 +929,7 @@ Dataset:
     historicizationType:
       label: Art der Historisierung
       title: Art des Festhaltens einer Änderung des Datenprodukts (Snapshots etc.)
-      baseType: TEXT
+      baseType: STRING
       order: 340
     retentionPeriod:
       label: Aufbewahrungsfrist (Jahre)
@@ -939,11 +939,11 @@ Dataset:
     retentionJustification:
       label: Begründung für Aufbewahrungsfrist
       title: Begründung und Bemerkung zur Aufbewahrunsgfrist
-      baseType: TEXT
+      baseType: STRING
       order: 360
     archived:
       label: Archivierung
-      title: Wird das Datenprodukt archiviert (Staatsarchiv?)
+      title: Wird das Datenprodukt archiviert (z.B. im Staatsarchiv)?
       literals:
         yes:
           label: Ja
