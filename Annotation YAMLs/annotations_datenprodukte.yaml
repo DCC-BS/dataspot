@@ -487,7 +487,7 @@ Dataset:
                   order: 12
             publisher:
               label: Herausgeber
-              title: Der Herausgeber ist die Dienststelle oder Abteilung, die das Recht hat, ein Datenprodukt zu veröffentlichen.
+              title: Der Herausgeber ist die Dienststelle oder Abteilung, die das Recht hat, einen Datensatz zu veröffentlichen.
               baseType: STRING
               group: OGD
               order: 45
