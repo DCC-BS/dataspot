@@ -569,6 +569,69 @@ Person:
       href: "https://staatskalender.bs.ch/person/${this.sk_person_id}"
 
 
+Role:
+  properties:
+    roleType:
+      literals:
+        DATA_STEWARD:
+          order: 0
+          label:
+            de: Data Steward
+            en: Data Steward
+            fr: Data Steward
+          icon: user-graduate
+        DATA_EXPERT:
+          order: 1
+          label:
+            de: Business Expert
+            en: Data Expert
+            fr: Data Expert
+          icon: user-tie
+        DATA_OWNER:
+          order: 2
+          label:
+            de: Data Owner
+            en: Data Owner
+            fr: Data Owner
+          icon: user-pen
+        DATA_CONTROLLER:
+          order: 3
+          label:
+            de: Verarbeitungsverantwortliche:r
+            en: Data Controller
+            fr: Data Controller
+          icon: user-gear
+        DATA_PROTECTION_OFFICER:
+          order: 4
+          label:
+            de: Datenschutzbeauftragte:r
+            en: Data Protection Officer
+            fr: Délégué à la protection des données
+          icon: user-shield
+        PROJECT_MANAGER:
+          order: 5
+          label:
+            de: Projektleiter:in
+            en: Project Manager
+            fr: Chef de projet
+          icon: chart-user
+        QUALITY_MANAGER:
+          # Zwecksentfremted! Siehe Issue https://issues.dataspot.io/issues/4516 ~Renato, 2026-12-21
+          order: 6
+          label:
+            de: Data Custodian
+            en: Data Custodian
+            fr: Data Custodian
+          icon: user-gear
+        ISSUE_PARTICIPANT:
+          order: 7
+          label:
+            de: Issue Zuständige:r
+            en: Issue Participant
+            fr: Participant à la demande
+          icon: id-card-clip
+
+
 Post:
   groups:
     POST_STATE_CALENDAR:
