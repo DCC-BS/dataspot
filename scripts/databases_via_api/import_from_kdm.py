@@ -6,8 +6,9 @@ import json
 from src.clients.tdm_client import TDMClient
 from src.clients.dnk_client import DNKClient
 from src.dataspot_auth import DataspotAuth
+from src.common import email_helpers
 from collections import Counter
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Tuple
 
 from src.kdm_api import KdmClient
 
@@ -333,12 +334,16 @@ def transform_to_datenbankobjekte_json(raw_data: Dict[str, List[Dict[str, Any]]]
     return transformed_data
 
 
-def transform_to_datenprodukte_json(raw_data: Dict[str, List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
+def transform_to_datenprodukte_json(
+    raw_data: Dict[str, List[Dict[str, Any]]],
+) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """
     2b. TRANSFORM: Formats the data as JSON suitable for the Datenprodukte Catalog.
+    Also returns groups of logical attributes that share a label within the same entity.
     """
     logger.info("Transforming data into JSON format for the Datenprodukte catalog...")
     transformed_data = []
+    duplicate_groups_by_key: Dict[Tuple[Any, str], Dict[str, Any]] = {}
 
     logical_entities: List[Dict[str, Any]] = raw_data["logical_entities"]
     logical_entities.sort(key=lambda d: d["id"])
@@ -409,6 +414,13 @@ def transform_to_datenprodukte_json(raw_data: Dict[str, List[Dict[str, Any]]]) -
                 item['description'] = _html_to_markdown(attribute['beschreibung'])
             if logical_attributes_of_entity_label_counts[logical_attribute_label] > 1:
                 item["label"] = f"{logical_attribute_label} ({logical_attribute_name})"
+                group_key = (entity_id, logical_attribute_label)
+                if group_key not in duplicate_groups_by_key:
+                    duplicate_groups_by_key[group_key] = {
+                        "label": logical_attribute_label,
+                        "attribute_ids": [],
+                    }
+                duplicate_groups_by_key[group_key]["attribute_ids"].append(attribute["id"])
             transformed_data.append(item)
         #print(f"Datenprodukt '{logical_entity_name}' has {len(current_data_owners)} Data Owners: {current_data_owners}")
 
@@ -424,7 +436,48 @@ def transform_to_datenprodukte_json(raw_data: Dict[str, List[Dict[str, Any]]]) -
     with open("kdm_import_datenprodukte.json", "w", encoding="UTF-8") as f:
         f.write(json.dumps(transformed_data, ensure_ascii=False, indent=4))
 
-    return transformed_data
+    duplicate_groups = []
+    for group in duplicate_groups_by_key.values():
+        attribute_ids = sorted(group["attribute_ids"])
+        duplicate_groups.append({
+            "label": group["label"],
+            "attribute_ids": attribute_ids,
+            "urls": [
+                f"https://kdm.bs.ch/protected/modell/logisch/attribute/{attribute_id}"
+                for attribute_id in attribute_ids
+            ],
+        })
+
+    colliding_attribute_count = sum(len(group["attribute_ids"]) for group in duplicate_groups)
+    logger.info(
+        f"Found {len(duplicate_groups)} duplicate logical attribute label groups "
+        f"({colliding_attribute_count} attributes)."
+    )
+
+    return transformed_data, duplicate_groups
+
+
+def _send_duplicate_label_mail(duplicate_groups: List[Dict[str, Any]]) -> None:
+    """Notify technical recipients about logical attributes that share a label within an entity."""
+    if not duplicate_groups:
+        return
+
+    n = len(duplicate_groups)
+    email_subject = f"[{config.database_name}] KDM import: {n} duplicate logical attribute labels"
+    email_text = "Hi there,\n\n"
+    email_text += "Folgende Logische Attribute haben innerhalb einer Entität das gleiche Label:\n"
+    for group in duplicate_groups:
+        email_text += f"- {group['label']}: {' & '.join(group['urls'])}\n"
+    email_text += "\nBest regards,\n"
+    email_text += "Your Dataspot KDM Import Assistant"
+
+    try:
+        msg = email_helpers.create_email_msg(subject=email_subject, text=email_text)
+        email_helpers.send_email(msg, technical_only=True)
+        logger.info("Email notification sent successfully")
+    except Exception as e:
+        logger.error(f"Failed to send email notification: {str(e)}")
+        logger.info("Continuing execution despite email failure")
 
 
 def load_into_catalog(datenbankobjekte_json: List[Dict[str, Any]], datenprodukte_json: List[Dict[str, Any]]) -> bool:
@@ -502,7 +555,9 @@ def main():
     if raw_data:
         # Step 2: Transform
         datenbankobjekte_json = transform_to_datenbankobjekte_json(raw_data)
-        datenprodukte_json = transform_to_datenprodukte_json(raw_data)
+        datenprodukte_json, duplicate_label_groups = transform_to_datenprodukte_json(raw_data)
+
+        _send_duplicate_label_mail(duplicate_label_groups)
 
         # Step 3: Load
         success = load_into_catalog(datenbankobjekte_json=datenbankobjekte_json, datenprodukte_json=datenprodukte_json)
