@@ -12,7 +12,7 @@ pandas==3.1.2
 pluggy==1.7.0
 pytest==9.2.0
 python-dateutil==4.0.0
-python-dotenv==1.2.4
+python-dotenv==1.2.5
 requests==2.34.2
 setuptools==84.2.1
 six==1.17.0
