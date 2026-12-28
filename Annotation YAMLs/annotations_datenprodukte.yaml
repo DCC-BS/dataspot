@@ -249,7 +249,7 @@ Dataset:
               layout:
                 align: end
         API:
-          label: API
+          label: Programmierschnittstelle (API)
           title: Programmierschnittstelle (application programming interface)
           icon: link # brackets-curly, gear, gear-api (FontAwesome 7.2)
           order: 50
