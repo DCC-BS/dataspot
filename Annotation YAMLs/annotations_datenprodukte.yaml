@@ -218,7 +218,7 @@ Dataset:
         FILE:
           label: Datei
           icon: file
-          order: 30
+          order: 10
           customProperties:
             format:
               label: Format
@@ -349,7 +349,7 @@ Dataset:
         OGD:
           label: OGD-Datensatz
           icon: globe
-          order: 20
+          order: 40
 
           customProperties:
             topics:
@@ -542,7 +542,7 @@ Dataset:
         GEO:
           label: Geo-Datensatz
           icon: solid-location-dot
-          order: 10
+          order: 20
 
           customProperties:
           #GROUP WEITERE GEO INFOS
@@ -641,7 +641,7 @@ Dataset:
         GEOPaket:
           label: Geo-Datensatz-Paket
           icon: layer-group
-          order: 11
+          order: 30
 
           customProperties:
           #GROUP WEITERE GEO INFOS
@@ -739,7 +739,7 @@ Dataset:
         STATA:
           label: Statistisches Amt Produkt
           icon: square-poll-vertical
-          order: 49
+          order: 60
 
           customProperties:
             stata_portal_url:
