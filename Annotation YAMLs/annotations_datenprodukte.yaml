@@ -248,295 +248,6 @@ Dataset:
               order: 501
               layout:
                 align: end
-        API:
-          label: Programmierschnittstelle (API)
-          title: Programmierschnittstelle (application programming interface)
-          icon: link # brackets-curly, gear, gear-api (FontAwesome 7.2)
-          order: 50
-          customProperties:
-            i14y_api_endpointURL:
-              label: URL des Endpunktes
-              labelEn: URL of the endpoint
-              title: "Internetadresse des primären Endpunktes der API. Beispiel: https://.../api/1.0/"
-              order: 10
-              width: 1
-              mandatory: true
-              baseType: STRING
-            i14y_api_endpointDescription:
-              label: Dokumentation des Endpunktes
-              labelEn: Documentation of the endpoint
-              title: Internetadresse der Dokumentationen des primären Endpunktes.
-              order: 12
-              width: 1
-              baseType: STRING
-            mcp_server_url:
-              label: URL des MCP-Servers
-              title: Internetadresse des MCP-Server
-              baseType: STRING
-              order: 14
-            i14y_api_landingPage:
-              label: Landing page (API)
-              labelEn: Landing page
-              title: Link zu jener Webseite, auf welcher die API detailliert beschrieben wird.
-              order: 20
-              width: 2
-            i14y_api_accessRights:
-              label: Zugriffsrechte (API)
-              labelEn: Access rights
-              order: 30
-              width: 1
-              mandatory: true
-              literals:
-                http://publications.europa.eu/resource/authority/access-right/PUBLIC:
-                  label: Öffentlich
-                  labelEn: Public
-                  order: 1
-                  title: "Publicly accessible by everyone. Usage note: Permissible obstacles include registration and request for API keys, as long as anyone can request such registration and/or API keys."
-                http://publications.europa.eu/resource/authority/access-right/RESTRICTED:
-                  label: Eingeschränkt
-                  labelEn: Restricted
-                  order: 2
-                  title: "Only available under certain conditions. Usage note: This category may include resources that require payment, resources shared under non-disclosure agreements, resources for which the publisher or owner has not yet decided if they can be publicly released."
-                http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC:
-                  label: Nicht-öffentlich
-                  labelEn: Non public
-                  order: 3
-                  title: "Not publicly accessible for privacy, security or other reasons. Usage note: This category may include resources that contain sensitive or personal information."
-            lastUpdate:
-              hidden: true
-            creationDate:
-              hidden: true
-            publicationDate:
-              hidden: true
-            personalData:
-              hidden: true
-            protectionLevel:
-              hidden: true
-            confidentiality:
-              hidden: true
-            confidentialityJustificationCategory:
-              hidden: true
-            confidentialityJustification:
-              hidden: true
-            usageRestriction:
-              hidden: true
-            historicized:
-              hidden: true
-            historicizedSince:
-              hidden: true
-            historicizationType:
-              hidden: true
-            retentionPeriod:
-              hidden: true
-            retentionJustification:
-              hidden: true
-            archived:
-              hidden: true
-            archiveDetails:
-              hidden: true
-            archiveJustification:
-              hidden: true
-            legalFoundation:
-              hidden: true
-            i14y_dataset_landingPage:
-              hidden: true
-            i14y_dataset_version:
-              hidden: true
-            i14y_dataset_versionNotes:
-              hidden: true
-
-## OGD ##
-        OGD:
-          label: OGD-Datensatz
-          icon: globe
-          order: 40
-
-          customProperties:
-            topics:
-              label: Themen
-              title: Zuordnung des Datensatzes zu einer oder mehreren übergeordneten Kategorien. Ein Datensatz kann mehreren Themen zugeordnet werden.
-              group: OGD
-              order: 10
-              cardinality: MANY
-              literals:
-                "001":
-                  label: Bevölkerung
-                "002":
-                  label: Gesetzgebung
-                "003":
-                  label: Geographie
-                "004":
-                  label: Gesundheit
-                "005":
-                  label: Kultur, Medien, Informationsgesellschaft, Sport
-                "006":
-                  label: Bildung, Wissenschaft
-                "007":
-                  label: Raum und Umwelt
-                "008":
-                  label: Mobilität und Verkehr
-                "009":
-                  label: Arbeit, Erwerb
-                "010":
-                  label: Volkswirtschaft
-                "011":
-                  label: Verwaltung
-                "012":
-                  label: Kriminalität, Strafrecht
-                "013":
-                  label: Bau- und Wohnungswesen
-                "014":
-                  label: Energie
-                "015":
-                  label: Soziale Sicherheit
-                "016":
-                  label: Finanzen
-                "017":
-                  label: Handel
-                "018":
-                  label: Industrie, Dienstleistungen
-                "019":
-                  label: Land- und Forstwirtschaft
-                "020":
-                  label: Öffentliche Ordnung und Sicherheit
-                "021":
-                  label: Politik
-                "022":
-                  label: Preise
-                "023":
-                  label: Statistische Grundlagen
-                "024":
-                  label: Tourismus
-            license:
-              label: Lizenz
-              title: Nennt die konkrete Lizenz, welche die Nutzungsbedingungen für das Datenprodukt regelt.
-              group: OGD
-              order: 30
-              literals:
-                https://creativecommons.org/publicdomain/zero/1.0/:
-                  label: CC0 1.0
-                  order: 1
-                https://creativecommons.org/licenses/by/3.0/ch/:
-                  label: CC BY 3.0 CH
-                  order: 2
-                https://creativecommons.org/licenses/by/4.0/:
-                  label: CC BY 4.0
-                  order: 3
-                https://creativecommons.org/licenses/by-nc-sa/4.0/:
-                  label: CC BY-NC-SA 4.0
-                  order: 4
-                https://data-bs.ch/stata/dataspot/permalinks/20210113_OSM-Vektordaten.pdf:
-                  label: CC BY 3.0 CH + OpenStreetMap
-                  order: 5
-                https://data-bs.ch/stata/dataspot/permalinks/20240822-osm-vektordaten.pdf:
-                  label: CC BY 4.0 + OpenStreetMap
-                  order: 6
-                https://www.bs.ch/bvd/grundbuch-und-vermessungsamt/geo/anwendungen/agb:
-                  label: Nutzungsbedingungen für Geodaten des Kantons Basel-Stadt
-                  order: 7
-                https://opendata.swiss/de/terms-of-use/:
-                  label: Freie Nutzung. Quellenangabe ist Pflicht. Kommerzielle Nutzung nur mit Bewilligung des Datenlieferanten zulässig.
-                  order: 8
-                https://www.gnu.org/licenses/gpl-3.0:
-                  label: GNU General Public License 3
-                  order: 9
-            permissions:
-              label: Rechte
-              title: Nutzungsrechte, die der zugehörigen Lizenz zugrunde liegen und bei der Verwendung des Datensatzes berücksichtigt werden müssen.
-              group: OGD
-              order: 40
-              literals:
-                N/A:
-                  label: N/A
-                  order: 0
-                NonCommercialAllowed-CommercialAllowed-ReferenceNotRequired:
-                  label: NonCommercialAllowed-CommercialAllowed-ReferenceNotRequired
-                  order: 1
-                NonCommercialAllowed-CommercialAllowed-ReferenceRequired:
-                  label: NonCommercialAllowed-CommercialAllowed-ReferenceRequired
-                  order: 2
-                NonCommercialAllowed-CommercialWithPermission-ReferenceNotRequired:
-                  label: NonCommercialAllowed-CommercialWithPermission-ReferenceNotRequired
-                  order: 3
-                NonCommercialAllowed-CommercialWithPermission-ReferenceRequired:
-                  label: NonCommercialAllowed-CommercialWithPermission-ReferenceRequired
-                  order: 4
-                NonCommercialAllowed-CommercialNotAllowed-ReferenceNotRequired:
-                  label: NonCommercialAllowed-CommercialNotAllowed-ReferenceNotRequired
-                  order: 5
-                NonCommercialAllowed-CommercialNotAllowed-ReferenceRequired:
-                  label: NonCommercialAllowed-CommercialNotAllowed-ReferenceRequired
-                  order: 6
-                NonCommercialNotAllowed-CommercialNotAllowed-ReferenceNotRequired:
-                  label: NonCommercialNotAllowed-CommercialNotAllowed-ReferenceNotRequired
-                  order: 7
-                NonCommercialNotAllowed-CommercialNotAllowed-ReferenceRequired:
-                  label: NonCommercialNotAllowed-CommercialNotAllowed-ReferenceRequired
-                  order: 8
-                NonCommercialNotAllowed-CommercialAllowed-ReferenceNotRequired:
-                  label: NonCommercialNotAllowed-CommercialAllowed-ReferenceNotRequired
-                  order: 9
-                NonCommercialNotAllowed-CommercialAllowed-ReferenceRequired:
-                  label: NonCommercialNotAllowed-CommercialAllowed-ReferenceRequired
-                  order: 10
-                NonCommercialNotAllowed-CommercialWithPermission-ReferenceNotRequired:
-                  label: NonCommercialNotAllowed-CommercialWithPermission-ReferenceNotRequired
-                  order: 11
-                NonCommercialNotAllowed-CommercialWithPermission-ReferenceRequired:
-                  label: NonCommercialNotAllowed-CommercialWithPermission-ReferenceRequired
-                  order: 12
-            publisher:
-              label: Herausgeber
-              title: Der Herausgeber ist die Dienststelle oder Abteilung, die das Recht hat, einen Datensatz zu veröffentlichen.
-              baseType: STRING
-              group: OGD
-              order: 45
-            publishingOrganization:
-              label: Publizierende Organisation
-              title: Die publizierende Organisation ist das Departement, dem die Dienststelle oder Abteilung angehört.
-              baseType: STRING
-              group: OGD
-              order: 48
-            reference:
-              label: Referenz
-              title: Verwandten Ressourcen, wie Publikationen, die auf den Datensatz verweisen.
-              baseType: STRING
-              group: OGD
-              order: 50
-            attributions:
-              label: Zuschreibungen
-              title: Verweis auf die Organisation, die die Verantwortung für die Daten trägt.
-              baseType: STRING
-              group: OGD
-              order: 60
-            odsDataportalLink:
-              label: Datenportal-Link
-              title: Link des OGD-Datensatzes im kantonalen Datenportal
-              baseType: STRING
-              group: OGD
-              order: 70
-              readOnly: true
-            odsDataportalId:
-              label: Datenportal-Identifikation
-              title: Identifikationsnummer des OGD-Datensatzes im kantonalen Datenportal
-              baseType: STRING
-              group: OGD
-              order: 80
-              readOnly: true
-            odsDataportalTags:
-              label: Datenportal-Tags
-              title: Tags, die einem Datensatz im OGD-Datenportal zugeordnet sind.
-              baseType: STRING
-              group: OGD
-              order: 90
-              cardinality: MANY
-          customFunctions:
-            openInDatenportal:
-              label: Datensatz im Datenportal anschauen
-              title: "Diesen Datensatz im Datenportal (https://data.bs.ch) anschauen"
-              icon: cart-shopping
-              favorite: true
-              href: https://data.bs.ch/explore/assets/${this.odsDataportalId}/export/
 
 ## GEO ##
         GEO:
@@ -735,6 +446,296 @@ Dataset:
               title: Dateiname des Datenprodukts
               baseType: STRING
               group: GEO
+
+## OGD ##
+        OGD:
+          label: OGD-Datensatz
+          icon: globe
+          order: 40
+
+          customProperties:
+            topics:
+              label: Themen
+              title: Zuordnung des Datensatzes zu einer oder mehreren übergeordneten Kategorien. Ein Datensatz kann mehreren Themen zugeordnet werden.
+              group: OGD
+              order: 10
+              cardinality: MANY
+              literals:
+                "001":
+                  label: Bevölkerung
+                "002":
+                  label: Gesetzgebung
+                "003":
+                  label: Geographie
+                "004":
+                  label: Gesundheit
+                "005":
+                  label: Kultur, Medien, Informationsgesellschaft, Sport
+                "006":
+                  label: Bildung, Wissenschaft
+                "007":
+                  label: Raum und Umwelt
+                "008":
+                  label: Mobilität und Verkehr
+                "009":
+                  label: Arbeit, Erwerb
+                "010":
+                  label: Volkswirtschaft
+                "011":
+                  label: Verwaltung
+                "012":
+                  label: Kriminalität, Strafrecht
+                "013":
+                  label: Bau- und Wohnungswesen
+                "014":
+                  label: Energie
+                "015":
+                  label: Soziale Sicherheit
+                "016":
+                  label: Finanzen
+                "017":
+                  label: Handel
+                "018":
+                  label: Industrie, Dienstleistungen
+                "019":
+                  label: Land- und Forstwirtschaft
+                "020":
+                  label: Öffentliche Ordnung und Sicherheit
+                "021":
+                  label: Politik
+                "022":
+                  label: Preise
+                "023":
+                  label: Statistische Grundlagen
+                "024":
+                  label: Tourismus
+            license:
+              label: Lizenz
+              title: Nennt die konkrete Lizenz, welche die Nutzungsbedingungen für das Datenprodukt regelt.
+              group: OGD
+              order: 30
+              literals:
+                https://creativecommons.org/publicdomain/zero/1.0/:
+                  label: CC0 1.0
+                  order: 1
+                https://creativecommons.org/licenses/by/3.0/ch/:
+                  label: CC BY 3.0 CH
+                  order: 2
+                https://creativecommons.org/licenses/by/4.0/:
+                  label: CC BY 4.0
+                  order: 3
+                https://creativecommons.org/licenses/by-nc-sa/4.0/:
+                  label: CC BY-NC-SA 4.0
+                  order: 4
+                https://data-bs.ch/stata/dataspot/permalinks/20210113_OSM-Vektordaten.pdf:
+                  label: CC BY 3.0 CH + OpenStreetMap
+                  order: 5
+                https://data-bs.ch/stata/dataspot/permalinks/20240822-osm-vektordaten.pdf:
+                  label: CC BY 4.0 + OpenStreetMap
+                  order: 6
+                https://www.bs.ch/bvd/grundbuch-und-vermessungsamt/geo/anwendungen/agb:
+                  label: Nutzungsbedingungen für Geodaten des Kantons Basel-Stadt
+                  order: 7
+                https://opendata.swiss/de/terms-of-use/:
+                  label: Freie Nutzung. Quellenangabe ist Pflicht. Kommerzielle Nutzung nur mit Bewilligung des Datenlieferanten zulässig.
+                  order: 8
+                https://www.gnu.org/licenses/gpl-3.0:
+                  label: GNU General Public License 3
+                  order: 9
+            permissions:
+              label: Rechte
+              title: Nutzungsrechte, die der zugehörigen Lizenz zugrunde liegen und bei der Verwendung des Datensatzes berücksichtigt werden müssen.
+              group: OGD
+              order: 40
+              literals:
+                N/A:
+                  label: N/A
+                  order: 0
+                NonCommercialAllowed-CommercialAllowed-ReferenceNotRequired:
+                  label: NonCommercialAllowed-CommercialAllowed-ReferenceNotRequired
+                  order: 1
+                NonCommercialAllowed-CommercialAllowed-ReferenceRequired:
+                  label: NonCommercialAllowed-CommercialAllowed-ReferenceRequired
+                  order: 2
+                NonCommercialAllowed-CommercialWithPermission-ReferenceNotRequired:
+                  label: NonCommercialAllowed-CommercialWithPermission-ReferenceNotRequired
+                  order: 3
+                NonCommercialAllowed-CommercialWithPermission-ReferenceRequired:
+                  label: NonCommercialAllowed-CommercialWithPermission-ReferenceRequired
+                  order: 4
+                NonCommercialAllowed-CommercialNotAllowed-ReferenceNotRequired:
+                  label: NonCommercialAllowed-CommercialNotAllowed-ReferenceNotRequired
+                  order: 5
+                NonCommercialAllowed-CommercialNotAllowed-ReferenceRequired:
+                  label: NonCommercialAllowed-CommercialNotAllowed-ReferenceRequired
+                  order: 6
+                NonCommercialNotAllowed-CommercialNotAllowed-ReferenceNotRequired:
+                  label: NonCommercialNotAllowed-CommercialNotAllowed-ReferenceNotRequired
+                  order: 7
+                NonCommercialNotAllowed-CommercialNotAllowed-ReferenceRequired:
+                  label: NonCommercialNotAllowed-CommercialNotAllowed-ReferenceRequired
+                  order: 8
+                NonCommercialNotAllowed-CommercialAllowed-ReferenceNotRequired:
+                  label: NonCommercialNotAllowed-CommercialAllowed-ReferenceNotRequired
+                  order: 9
+                NonCommercialNotAllowed-CommercialAllowed-ReferenceRequired:
+                  label: NonCommercialNotAllowed-CommercialAllowed-ReferenceRequired
+                  order: 10
+                NonCommercialNotAllowed-CommercialWithPermission-ReferenceNotRequired:
+                  label: NonCommercialNotAllowed-CommercialWithPermission-ReferenceNotRequired
+                  order: 11
+                NonCommercialNotAllowed-CommercialWithPermission-ReferenceRequired:
+                  label: NonCommercialNotAllowed-CommercialWithPermission-ReferenceRequired
+                  order: 12
+            publisher:
+              label: Herausgeber
+              title: Der Herausgeber ist die Dienststelle oder Abteilung, die das Recht hat, einen Datensatz zu veröffentlichen.
+              baseType: STRING
+              group: OGD
+              order: 45
+            publishingOrganization:
+              label: Publizierende Organisation
+              title: Die publizierende Organisation ist das Departement, dem die Dienststelle oder Abteilung angehört.
+              baseType: STRING
+              group: OGD
+              order: 48
+            reference:
+              label: Referenz
+              title: Verwandten Ressourcen, wie Publikationen, die auf den Datensatz verweisen.
+              baseType: STRING
+              group: OGD
+              order: 50
+            attributions:
+              label: Zuschreibungen
+              title: Verweis auf die Organisation, die die Verantwortung für die Daten trägt.
+              baseType: STRING
+              group: OGD
+              order: 60
+            odsDataportalLink:
+              label: Datenportal-Link
+              title: Link des OGD-Datensatzes im kantonalen Datenportal
+              baseType: STRING
+              group: OGD
+              order: 70
+              readOnly: true
+            odsDataportalId:
+              label: Datenportal-Identifikation
+              title: Identifikationsnummer des OGD-Datensatzes im kantonalen Datenportal
+              baseType: STRING
+              group: OGD
+              order: 80
+              readOnly: true
+            odsDataportalTags:
+              label: Datenportal-Tags
+              title: Tags, die einem Datensatz im OGD-Datenportal zugeordnet sind.
+              baseType: STRING
+              group: OGD
+              order: 90
+              cardinality: MANY
+          customFunctions:
+            openInDatenportal:
+              label: Datensatz im Datenportal anschauen
+              title: "Diesen Datensatz im Datenportal (https://data.bs.ch) anschauen"
+              icon: cart-shopping
+              favorite: true
+              href: https://data.bs.ch/explore/assets/${this.odsDataportalId}/export/
+
+        API:
+          label: Programmierschnittstelle (API)
+          title: Programmierschnittstelle (application programming interface)
+          icon: link # brackets-curly, gear, gear-api (FontAwesome 7.2)
+          order: 50
+          customProperties:
+            i14y_api_endpointURL:
+              label: URL des Endpunktes
+              labelEn: URL of the endpoint
+              title: "Internetadresse des primären Endpunktes der API. Beispiel: https://.../api/1.0/"
+              order: 10
+              width: 1
+              mandatory: true
+              baseType: STRING
+            i14y_api_endpointDescription:
+              label: Dokumentation des Endpunktes
+              labelEn: Documentation of the endpoint
+              title: Internetadresse der Dokumentationen des primären Endpunktes.
+              order: 12
+              width: 1
+              baseType: STRING
+            mcp_server_url:
+              label: URL des MCP-Servers
+              title: Internetadresse des MCP-Server
+              baseType: STRING
+              order: 14
+            i14y_api_landingPage:
+              label: Landing page (API)
+              labelEn: Landing page
+              title: Link zu jener Webseite, auf welcher die API detailliert beschrieben wird.
+              order: 20
+              width: 2
+            i14y_api_accessRights:
+              label: Zugriffsrechte (API)
+              labelEn: Access rights
+              order: 30
+              width: 1
+              mandatory: true
+              literals:
+                http://publications.europa.eu/resource/authority/access-right/PUBLIC:
+                  label: Öffentlich
+                  labelEn: Public
+                  order: 1
+                  title: "Publicly accessible by everyone. Usage note: Permissible obstacles include registration and request for API keys, as long as anyone can request such registration and/or API keys."
+                http://publications.europa.eu/resource/authority/access-right/RESTRICTED:
+                  label: Eingeschränkt
+                  labelEn: Restricted
+                  order: 2
+                  title: "Only available under certain conditions. Usage note: This category may include resources that require payment, resources shared under non-disclosure agreements, resources for which the publisher or owner has not yet decided if they can be publicly released."
+                http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC:
+                  label: Nicht-öffentlich
+                  labelEn: Non public
+                  order: 3
+                  title: "Not publicly accessible for privacy, security or other reasons. Usage note: This category may include resources that contain sensitive or personal information."
+            lastUpdate:
+              hidden: true
+            creationDate:
+              hidden: true
+            publicationDate:
+              hidden: true
+            personalData:
+              hidden: true
+            protectionLevel:
+              hidden: true
+            confidentiality:
+              hidden: true
+            confidentialityJustificationCategory:
+              hidden: true
+            confidentialityJustification:
+              hidden: true
+            usageRestriction:
+              hidden: true
+            historicized:
+              hidden: true
+            historicizedSince:
+              hidden: true
+            historicizationType:
+              hidden: true
+            retentionPeriod:
+              hidden: true
+            retentionJustification:
+              hidden: true
+            archived:
+              hidden: true
+            archiveDetails:
+              hidden: true
+            archiveJustification:
+              hidden: true
+            legalFoundation:
+              hidden: true
+            i14y_dataset_landingPage:
+              hidden: true
+            i14y_dataset_version:
+              hidden: true
+            i14y_dataset_versionNotes:
+              hidden: true
 
         STATA:
           label: Statistisches Amt Produkt
