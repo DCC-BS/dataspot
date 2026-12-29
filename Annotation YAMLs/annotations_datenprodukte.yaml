@@ -683,17 +683,23 @@ Dataset:
                   label: Öffentlich
                   labelEn: Public
                   order: 1
-                  title: "Publicly accessible by everyone. Usage note: Permissible obstacles include registration and request for API keys, as long as anyone can request such registration and/or API keys."
+                  title:
+                    de: "Öffentlich zugänglich für alle. Nutzungshinweis: Zulässige Hürden umfassen eine Registrierung und die Anforderung von API-Schlüsseln, sofern jede Person eine solche Registrierung und/oder solche API-Schlüssel beantragen kann."
+                    en: "Publicly accessible by everyone. Usage note: Permissible obstacles include registration and request for API keys, as long as anyone can request such registration and/or API keys."
                 http://publications.europa.eu/resource/authority/access-right/RESTRICTED:
                   label: Eingeschränkt
                   labelEn: Restricted
                   order: 2
-                  title: "Only available under certain conditions. Usage note: This category may include resources that require payment, resources shared under non-disclosure agreements, resources for which the publisher or owner has not yet decided if they can be publicly released."
+                  title:
+                    de: "Nur unter bestimmten Bedingungen verfügbar. Nutzungshinweis: Diese Kategorie kann Ressourcen umfassen, die eine Zahlung erfordern, Ressourcen, die unter Geheimhaltungsvereinbarungen geteilt werden, sowie Ressourcen, bei denen der Herausgeber oder Eigentümer noch nicht entschieden hat, ob sie öffentlich freigegeben werden können."
+                    en: "Only available under certain conditions. Usage note: This category may include resources that require payment, resources shared under non-disclosure agreements, resources for which the publisher or owner has not yet decided if they can be publicly released."
                 http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC:
                   label: Nicht-öffentlich
                   labelEn: Non public
                   order: 3
-                  title: "Not publicly accessible for privacy, security or other reasons. Usage note: This category may include resources that contain sensitive or personal information."
+                  title:
+                    de: "Aus Datenschutz-, Sicherheits- oder anderen Gründen nicht öffentlich zugänglich. Nutzungshinweis: Diese Kategorie kann Ressourcen umfassen, die sensible oder personenbezogene Informationen enthalten."
+                    en: "Not publicly accessible for privacy, security or other reasons. Usage note: This category may include resources that contain sensitive or personal information."
             lastUpdate:
               hidden: true
             creationDate:
