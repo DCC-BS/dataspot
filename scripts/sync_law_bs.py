@@ -8,10 +8,10 @@ import traceback
 from typing import Any, Dict, List, Optional
 
 import config
-import ods_utils_py as ods_utils
 from src.clients.helpers import coerce_utc_midnight_ms, parse_iso_date_utc_midnight_ms
 from src.clients.law_client import LAWClient
 from src.common import email_helpers
+from src.ods_client import ODSClient
 
 
 ODS_DATASET_ID = "100354"
@@ -140,6 +140,7 @@ def fetch_active_laws_from_ods(
     """
     laws: List[Dict[str, Any]] = []
     offset = 0
+    ods_client = ODSClient()
     while True:
         if max_records is not None and len(laws) >= max_records:
             break
@@ -150,8 +151,8 @@ def fetch_active_laws_from_ods(
             if request_limit <= 0:
                 break
 
-        response = ods_utils.requests_get(
-            url=f"https://data.bs.ch/api/explore/v2.1/catalog/datasets/{ODS_DATASET_ID}/records",
+        payload = ods_client.get_explore_records(
+            ODS_DATASET_ID,
             params={
                 "where": "is_active='True'",
                 "order_by": "systematic_number",
@@ -159,8 +160,6 @@ def fetch_active_laws_from_ods(
                 "offset": offset,
             },
         )
-        response.raise_for_status()
-        payload = response.json()
         batch = payload.get("results", [])
         if not batch:
             break

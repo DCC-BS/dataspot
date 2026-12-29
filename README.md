@@ -10,7 +10,14 @@ uv sync
 
 Run scripts with `uv run python ...`, or use the interpreter at `.venv\Scripts\python.exe`.
 
-Add a `.env` file in the root folder with the following content:
+Add a `.env` file in the root folder. Copy the keys from [`.env.example`](.env.example). The current keys include:
+
+### Huwise / ODS Configuration
+```env
+ODS_API_KEY=
+ODS_DOMAIN=data.bs.ch
+ODS_API_TYPE=automation/v1.0
+```
 
 ### Email Configuration
 ```env

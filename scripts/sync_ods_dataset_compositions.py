@@ -9,7 +9,6 @@ import config
 from src.clients.tdm_client import TDMClient
 from src.ods_client import ODSClient
 from src.common import email_helpers as email_helpers
-import ods_utils_py as ods_utils
 
 
 def main():
@@ -90,7 +89,7 @@ def sync_ods_dataset_compositions(max_datasets: int = None, batch_size: int = 50
     try:
         # Get all public dataset IDs
         logging.info(f"Step 1: Retrieving {max_datasets or 'all'} public dataset IDs from ODS...")
-        ods_ids = ods_utils.get_all_dataset_ids(include_restricted=False, max_datasets=max_datasets)
+        ods_ids = ods_client.get_all_dataset_ids(include_restricted=False, max_datasets=max_datasets)
         logging.info(f"Found {len(ods_ids)} datasets to process")
 
         # Only turn this off for debugging!!!

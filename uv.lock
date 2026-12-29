@@ -371,7 +371,6 @@ source = { virtual = "." }
 dependencies = [
     { name = "markdownify" },
     { name = "mssql-python" },
-    { name = "ods-utils-py" },
     { name = "pandas" },
     { name = "pytest" },
     { name = "python-dotenv" },
@@ -384,7 +383,6 @@ dependencies = [
 requires-dist = [
     { name = "markdownify", specifier = "==1.2.4" },
     { name = "mssql-python", specifier = "==1.20.0" },
-    { name = "ods-utils-py", specifier = "==0.2.6" },
     { name = "pandas", specifier = "==3.1.2" },
     { name = "pytest", specifier = "==9.2.0" },
     { name = "python-dotenv", specifier = "==1.2.5" },
@@ -601,31 +599,6 @@ wheels = [
 ]
 
 [[package]]
-name = "ods-utils-py"
-version = "0.2.6"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "certifi" },
-    { name = "charset-normalizer" },
-    { name = "colorama" },
-    { name = "idna" },
-    { name = "iniconfig" },
-    { name = "packaging" },
-    { name = "pluggy" },
-    { name = "pytest" },
-    { name = "python-dotenv" },
-    { name = "requests" },
-    { name = "setuptools" },
-    { name = "six" },
-    { name = "tzdata" },
-    { name = "urllib3" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/90/6c/64925103f69075485a682dbb55c9c7fb6e6060e3aef9a35d45e46200ddfc/ods_utils_py-0.2.6.tar.gz", hash = "sha256:998b8690fd0c46391d4e60628263b341732a3daca4125492e865dd63a45b80b6", size = 13187, upload-time = "2025-12-12T15:09:48.12Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e1/b8/a9a0f0d290f20b4e440764e00ae134c373fc172ead9d2217a09098bc7a71/ods_utils_py-0.2.6-py3-none-any.whl", hash = "sha256:e5530ed500a51b9cd6a83445e7601130460afd9807fa70198062a9c4b3060725", size = 20050, upload-time = "2025-12-12T15:09:47.263Z" },
-]
-
-[[package]]
 name = "packaging"
 version = "26.4"
 source = { registry = "https://pypi.org/simple" }
@@ -787,24 +760,6 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/ac/c3/e2a2b89f2d3e2179abd6d00ebd70bff6273f37fb3e0cc209f48b39d00cbf/requests-2.34.2.tar.gz", hash = "sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed", size = 142856, upload-time = "2026-05-14T19:25:27.735Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl", hash = "sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0", size = 73075, upload-time = "2026-05-14T19:25:26.443Z" },
-]
-
-[[package]]
-name = "setuptools"
-version = "84.2.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz", hash = "sha256:3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc", size = 1230289, upload-time = "2026-10-20T19:01:37.742Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl", hash = "sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2", size = 876263, upload-time = "2026-10-20T19:01:35.678Z" },
-]
-
-[[package]]
-name = "six"
-version = "1.17.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz", hash = "sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81", size = 34031, upload-time = "2024-12-04T17:35:28.174Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl", hash = "sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274", size = 11050, upload-time = "2024-12-04T17:35:26.475Z" },
 ]
 
 [[package]]

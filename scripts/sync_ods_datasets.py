@@ -9,7 +9,6 @@ import config
 from src.clients.dnk_client import DNKClient
 from src.clients.tdm_client import TDMClient
 from src.common import email_helpers as email_helpers
-import ods_utils_py as ods_utils
 from src.dataset_transformer import transform_ods_to_dnk
 from src.ods_client import ODSClient
 
@@ -57,6 +56,7 @@ def sync_ods_datasets(max_datasets: int = None, batch_size: int = 50):
 
     # Initialize Dataspot client
     dataspot_client = DNKClient()
+    ods_client = ODSClient()
 
     # Initialize variables
     total_processed = 0
@@ -139,7 +139,7 @@ def sync_ods_datasets(max_datasets: int = None, batch_size: int = 50):
     try:
         # Get all public dataset IDs
         logging.info(f"Step 1: Retrieving {max_datasets or 'all'} public dataset IDs from ODS...")
-        ods_ids = ods_utils.get_all_dataset_ids(include_restricted=False, max_datasets=max_datasets)
+        ods_ids = ods_client.get_all_dataset_ids(include_restricted=False, max_datasets=max_datasets)
         logging.info(f"Found {len(ods_ids)} datasets to process")
 
         # Step 1b: Promotion / intern-exclusion pre-pass, once per run, before any sync batch.
@@ -221,11 +221,10 @@ def sync_ods_datasets(max_datasets: int = None, batch_size: int = 50):
             logging.info(f"[{idx+1}/{len(ods_ids)}] Processing dataset {ods_id}...")
             
             # Get metadata from ODS and transform to Dataspot dataset
-            ods_metadata_from_automation_api = ods_utils.get_dataset_metadata(dataset_id=ods_id)
+            ods_metadata_from_automation_api = ods_client.get_dataset_metadata(dataset_id=ods_id)
             # The following is a dirty quick solution so that it works.
             # Will break as soon as the Explore API V2.1 is deprecated, since the entire url is hardcoded.
-            ods_metadata_from_explore_api_response = ods_utils.requests_get(url=f"https://data.bs.ch/api/explore/v2.1/catalog/datasets/{ods_id}")
-            ods_metadata_from_explore_api = ods_metadata_from_explore_api_response.json()
+            ods_metadata_from_explore_api = ods_client.get_explore_dataset(ods_id)
             dataset = transform_ods_to_dnk(ods_metadata_from_automation_api=ods_metadata_from_automation_api,
                                            ods_metadata_from_explore_api=ods_metadata_from_explore_api,
                                            ods_dataset_id=ods_id)
