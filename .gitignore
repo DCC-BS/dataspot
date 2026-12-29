@@ -7,6 +7,5 @@ tmp/
 **/*.txt
 **/*.csv
 **/*.json
-!requirements.txt
 !**/README.txt
 **/_basic_annotations.yaml

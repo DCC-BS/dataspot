@@ -2,6 +2,14 @@
 
 ---
 ## Setup
+Install dependencies with [uv](https://docs.astral.sh/uv/):
+
+```powershell
+uv sync
+```
+
+Run scripts with `uv run python ...`, or use the interpreter at `.venv\Scripts\python.exe`.
+
 Add a `.env` file in the root folder with the following content:
 
 ### Email Configuration

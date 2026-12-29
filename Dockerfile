@@ -32,6 +32,9 @@ RUN ln -fs /usr/share/zoneinfo/Europe/Zurich /etc/localtime && \
 # Set the working directory
 WORKDIR /code
 
+COPY pyproject.toml uv.lock .python-version ./
+RUN uv sync --frozen
+
 COPY . /code/
 
-RUN pip install -r requirements.txt
+ENV PATH="/code/.venv/bin:$PATH"
