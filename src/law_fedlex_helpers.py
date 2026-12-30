@@ -179,6 +179,7 @@ def fetch_active_laws_from_fedlex(
         SELECT DISTINCT
         (STR(?srNotation) AS ?rsNr)
         (STR(?dateApplicabilityNode) AS ?dateApplicability)
+        (STR(?dateEntryInForceNode) AS ?dateEntryInForce)
         ?title
         ?abrev
         ?shortTitle
@@ -202,6 +203,7 @@ def fetch_active_laws_from_fedlex(
         ?consoManif jolux:isExemplifiedBy ?fileUrl .
         ?consolidation jolux:isMemberOf ?cc .
         ?cc jolux:classifiedByTaxonomyEntry/skos:notation ?srNotation .
+        OPTIONAL { ?cc jolux:dateEntryInForce ?dateEntryInForceNode }
         OPTIONAL { ?cc jolux:dateNoLongerInForce ?ccNoLonger }
         OPTIONAL { ?cc jolux:dateEndApplicability ?ccEnd }
         FILTER(!BOUND(?ccNoLonger) || xsd:date(?ccNoLonger) > xsd:date(now()))
@@ -241,12 +243,14 @@ def fetch_active_laws_from_fedlex(
             continue
 
         date_raw = _binding_value(row, "dateApplicability")
+        date_entry_raw = _binding_value(row, "dateEntryInForce")
         record = {
             "systematic_number": systematic_number,
             "title_de": _normalize_whitespace(_binding_value(row, "title")),
             "abrev": _binding_value(row, "abrev"),
             "short_title": _normalize_whitespace(_binding_value(row, "shortTitle")),
             "date_applicability": _normalize_date_applicability_ymd(date_raw),
+            "date_entry_in_force": _normalize_date_applicability_ymd(date_entry_raw),
             "expression": _binding_value(row, "ccExpr"),
             "consolidation": _binding_value(row, "consolidation"),
             "xml_url": _binding_value(row, "fileUrl"),
@@ -269,12 +273,16 @@ def fetch_active_laws_from_fedlex(
             # Keep latest applicability row, but preserve known legal_form if latest row has none.
             if not record["legal_form"] and existing.get("legal_form"):
                 record["legal_form"] = existing["legal_form"]
+            if not record["date_entry_in_force"] and existing.get("date_entry_in_force"):
+                record["date_entry_in_force"] = existing["date_entry_in_force"]
             by_systematic_number[systematic_number] = record
             continue
 
         # If we kept an older/newer row with empty legal_form, fill from any non-empty sibling row.
         if not existing.get("legal_form") and record["legal_form"]:
             existing["legal_form"] = record["legal_form"]
+        if not existing.get("date_entry_in_force") and record["date_entry_in_force"]:
+            existing["date_entry_in_force"] = record["date_entry_in_force"]
 
     records = sorted(by_systematic_number.values(), key=lambda r: r["systematic_number"])
     total_records = len(records)
@@ -322,7 +330,8 @@ def build_law_cache(
             "abbreviation": asset.get("abbreviation", ""),
             "systematic_number": systematic_number,
             "xml_url": xml_url,
-            "version_active_since": coerce_utc_midnight_ms(asset.get("version_active_since")),
+            "enactment_date": coerce_utc_midnight_ms(asset.get("enactment_date")),
+            "amendment_date": coerce_utc_midnight_ms(asset.get("amendment_date")),
             "values_by_code": {},
         }
         label = asset["label"]
@@ -379,7 +388,8 @@ def build_reference_object_payload(
     legal_form: str = "",
     abrev: str = "",
     short_title: str = "",
-    version_active_since: Optional[int] = None,
+    enactment_date: Optional[int] = None,
+    amendment_date: Optional[int] = None,
 ) -> Dict[str, Any]:
     title_part = (title_de or "").strip()
     abbreviation = (abrev or "").strip()
@@ -401,7 +411,8 @@ def build_reference_object_payload(
             "abbreviation": abbreviation,
             "systematic_number": systematic_number,
             "xml_url": xml_url,
-            "version_active_since": version_active_since if version_active_since is not None else "",
+            "enactment_date": enactment_date if enactment_date is not None else "",
+            "amendment_date": amendment_date if amendment_date is not None else "",
         },
     }
 
@@ -572,7 +583,8 @@ def sync_fedlex_laws(
             existing_law = law_cache.get(systematic_number)
             abrev = (record.get("abrev") or "").strip()
             short_title = (record.get("short_title") or "").strip()
-            version_active_since = parse_iso_date_utc_midnight_ms(record.get("date_applicability"))
+            amendment_date = parse_iso_date_utc_midnight_ms(record.get("date_applicability"))
+            enactment_date = parse_iso_date_utc_midnight_ms(record.get("date_entry_in_force"))
 
             desired_law = build_reference_object_payload(
                 systematic_number=systematic_number,
@@ -582,7 +594,8 @@ def sync_fedlex_laws(
                 legal_form=legal_form,
                 abrev=abrev,
                 short_title=short_title,
-                version_active_since=version_active_since,
+                enactment_date=enactment_date,
+                amendment_date=amendment_date,
             )
 
             desired_values: List[tuple[str, Dict[str, Any]]] = []
@@ -671,9 +684,13 @@ def sync_fedlex_laws(
                 )
                 or (existing_law.get("xml_url") or "")
                 != (desired_law.get("customProperties", {}).get("xml_url") or "")
-                or existing_law.get("version_active_since")
+                or existing_law.get("enactment_date")
                 != coerce_utc_midnight_ms(
-                    desired_law.get("customProperties", {}).get("version_active_since")
+                    desired_law.get("customProperties", {}).get("enactment_date")
+                )
+                or existing_law.get("amendment_date")
+                != coerce_utc_midnight_ms(
+                    desired_law.get("customProperties", {}).get("amendment_date")
                 )
             )
 

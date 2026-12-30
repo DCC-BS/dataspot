@@ -11,6 +11,7 @@ import config
 from scripts.sync_law_bs import (
     WRITE_STATUS,
     fetch_active_laws_from_ods,
+    fetch_enactment_date_iso,
     normalize_systematic_number,
     parse_paragraphs_from_gesetzestext_html,
     sync_law_bs,
@@ -324,16 +325,25 @@ def create_test_literal(
     return literal
 
 
-def _force_parent_version_active_since_drift(
-    law_client: LAWClient, parent_asset: Dict[str, Any]
+def _parent_date_ms(parent_asset: Dict[str, Any], field_name: str) -> Optional[int]:
+    custom_properties = parent_asset.get("customProperties") or {}
+    if field_name in custom_properties:
+        return coerce_utc_midnight_ms(custom_properties.get(field_name))
+    return coerce_utc_midnight_ms(parent_asset.get(field_name))
+
+
+def _write_parent_dates(
+    law_client: LAWClient,
+    parent_asset: Dict[str, Any],
+    enactment_date: Optional[int],
+    amendment_date: Optional[int],
 ) -> None:
     law_id = str(parent_asset.get("id") or "").strip()
     systematic_number = normalize_systematic_number(parent_asset.get("systematic_number"))
     if not law_id or not systematic_number:
         raise AssertionError(
-            "Cannot force version_active_since drift: parent must have id and systematic_number"
+            "Cannot write parent dates: parent must have id and systematic_number"
         )
-    drifted_ms = 946684800000  # 2000-01-01T00:00:00Z; unlikely to be a legitimate ODS value
     payload = {
         "_type": "ReferenceObject",
         "label": str(parent_asset.get("label") or "").strip(),
@@ -342,12 +352,38 @@ def _force_parent_version_active_since_drift(
         "customProperties": {
             "legal_form": str(parent_asset.get("legal_form") or "").strip(),
             "systematic_number": systematic_number,
-            "version_active_since": drifted_ms,
+            "enactment_date": enactment_date if enactment_date is not None else "",
+            "amendment_date": amendment_date if amendment_date is not None else "",
         },
     }
     law_client.update_reference_object(law_id=law_id, data=payload, status=WRITE_STATUS)
     logging.info(
-        "Forced version_active_since drift for law_id=%s systematic_number=%s",
+        "Wrote parent dates for law_id=%s systematic_number=%s enactment_date=%s amendment_date=%s",
+        law_id,
+        systematic_number,
+        enactment_date,
+        amendment_date,
+    )
+
+
+def _force_parent_amendment_date_drift(
+    law_client: LAWClient, parent_asset: Dict[str, Any]
+) -> None:
+    law_id = str(parent_asset.get("id") or "").strip()
+    systematic_number = normalize_systematic_number(parent_asset.get("systematic_number"))
+    if not law_id or not systematic_number:
+        raise AssertionError(
+            "Cannot force amendment_date drift: parent must have id and systematic_number"
+        )
+    drifted_ms = 946684800000  # 2000-01-01T00:00:00Z; unlikely to be a legitimate ODS value
+    _write_parent_dates(
+        law_client=law_client,
+        parent_asset=parent_asset,
+        enactment_date=_parent_date_ms(parent_asset, "enactment_date"),
+        amendment_date=drifted_ms,
+    )
+    logging.info(
+        "Forced amendment_date drift for law_id=%s systematic_number=%s",
         law_id,
         systematic_number,
     )
@@ -819,22 +855,149 @@ def test_case_t6_follow_up_convergence_after_blocking_child_resolved(
     assert second_report["counts"]["errors"] == 0
 
 
-def test_case_g_version_active_since_synced_from_ods(
+def test_case_g_dates_synced_from_ods_and_json(
     law_client: LAWClient,
     law_collection_uuid: str,
 ) -> None:
     _ensure_not_tiny_ods_subset()
     ods_law, parent = select_live_ods_law_present_in_db(law_client, law_collection_uuid)
-    expected_ms = parse_iso_date_utc_midnight_ms(ods_law.get("version_active_since"))
+    systematic_number = normalize_systematic_number(ods_law.get("systematic_number"))
+    expected_amendment_ms = parse_iso_date_utc_midnight_ms(ods_law.get("version_active_since"))
+    expected_enactment_ms = parse_iso_date_utc_midnight_ms(
+        fetch_enactment_date_iso(systematic_number)
+    )
 
-    _force_parent_version_active_since_drift(law_client=law_client, parent_asset=parent)
+    _force_parent_amendment_date_drift(law_client=law_client, parent_asset=parent)
 
     report = sync_law_bs()
 
     updated_parent = get_asset_by_uuid(law_client, "enumerations", parent["id"])
     assert updated_parent is not None
-    actual_ms = coerce_utc_midnight_ms(
-        updated_parent.get("customProperties", {}).get("version_active_since")
+    actual_amendment_ms = coerce_utc_midnight_ms(
+        updated_parent.get("customProperties", {}).get("amendment_date")
     )
-    assert actual_ms == expected_ms
+    actual_enactment_ms = coerce_utc_midnight_ms(
+        updated_parent.get("customProperties", {}).get("enactment_date")
+    )
+    assert actual_amendment_ms == expected_amendment_ms
+    assert actual_enactment_ms == expected_enactment_ms
+    assert report["counts"]["errors"] == 0
+
+
+def test_bs_json_fetch_skipped_when_enactment_present_and_stand_unchanged(
+    law_client: LAWClient,
+    law_collection_uuid: str,
+) -> None:
+    _ensure_not_tiny_ods_subset()
+    ods_law, parent = select_live_ods_law_present_in_db(law_client, law_collection_uuid)
+    systematic_number = normalize_systematic_number(ods_law.get("systematic_number"))
+    expected_amendment_ms = parse_iso_date_utc_midnight_ms(ods_law.get("version_active_since"))
+    expected_enactment_ms = parse_iso_date_utc_midnight_ms(
+        fetch_enactment_date_iso(systematic_number)
+    )
+    stored_enactment_ms = 946684800000  # 2000-01-01T00:00:00Z; distinct stored In Kraft seit
+    if stored_enactment_ms == expected_enactment_ms:
+        stored_enactment_ms = 347155200000  # 1981-01-01T00:00:00Z
+
+    setup_report = sync_law_bs()
+    assert setup_report["counts"]["errors"] == 0
+    parent = _existing_laws_by_systematic_number(law_client, law_collection_uuid)[systematic_number]
+
+    _write_parent_dates(
+        law_client=law_client,
+        parent_asset=parent,
+        enactment_date=stored_enactment_ms,
+        amendment_date=expected_amendment_ms,
+    )
+
+    report = sync_law_bs()
+
+    updated_parent = get_asset_by_uuid(law_client, "enumerations", parent["id"])
+    assert updated_parent is not None
+    actual_enactment_ms = coerce_utc_midnight_ms(
+        updated_parent.get("customProperties", {}).get("enactment_date")
+    )
+    actual_amendment_ms = coerce_utc_midnight_ms(
+        updated_parent.get("customProperties", {}).get("amendment_date")
+    )
+    assert actual_enactment_ms == stored_enactment_ms
+    assert actual_amendment_ms == expected_amendment_ms
+    assert report["counts"]["errors"] == 0
+
+
+def test_bs_json_fetch_runs_when_enactment_date_empty(
+    law_client: LAWClient,
+    law_collection_uuid: str,
+) -> None:
+    _ensure_not_tiny_ods_subset()
+    ods_law, parent = select_live_ods_law_present_in_db(law_client, law_collection_uuid)
+    systematic_number = normalize_systematic_number(ods_law.get("systematic_number"))
+    expected_amendment_ms = parse_iso_date_utc_midnight_ms(ods_law.get("version_active_since"))
+    expected_enactment_ms = parse_iso_date_utc_midnight_ms(
+        fetch_enactment_date_iso(systematic_number)
+    )
+
+    setup_report = sync_law_bs()
+    assert setup_report["counts"]["errors"] == 0
+    parent = _existing_laws_by_systematic_number(law_client, law_collection_uuid)[systematic_number]
+
+    _write_parent_dates(
+        law_client=law_client,
+        parent_asset=parent,
+        enactment_date=None,
+        amendment_date=expected_amendment_ms,
+    )
+
+    report = sync_law_bs()
+
+    updated_parent = get_asset_by_uuid(law_client, "enumerations", parent["id"])
+    assert updated_parent is not None
+    actual_enactment_ms = coerce_utc_midnight_ms(
+        updated_parent.get("customProperties", {}).get("enactment_date")
+    )
+    actual_amendment_ms = coerce_utc_midnight_ms(
+        updated_parent.get("customProperties", {}).get("amendment_date")
+    )
+    assert actual_enactment_ms == expected_enactment_ms
+    assert actual_amendment_ms == expected_amendment_ms
+    assert report["counts"]["errors"] == 0
+
+
+def test_bs_json_fetch_runs_when_stand_drifted(
+    law_client: LAWClient,
+    law_collection_uuid: str,
+) -> None:
+    _ensure_not_tiny_ods_subset()
+    ods_law, parent = select_live_ods_law_present_in_db(law_client, law_collection_uuid)
+    systematic_number = normalize_systematic_number(ods_law.get("systematic_number"))
+    expected_amendment_ms = parse_iso_date_utc_midnight_ms(ods_law.get("version_active_since"))
+    expected_enactment_ms = parse_iso_date_utc_midnight_ms(
+        fetch_enactment_date_iso(systematic_number)
+    )
+    stored_enactment_ms = 946684800000  # 2000-01-01T00:00:00Z; must be replaced from JSON
+    drifted_amendment_ms = 946684800000
+
+    setup_report = sync_law_bs()
+    assert setup_report["counts"]["errors"] == 0
+    parent = _existing_laws_by_systematic_number(law_client, law_collection_uuid)[systematic_number]
+
+    _write_parent_dates(
+        law_client=law_client,
+        parent_asset=parent,
+        enactment_date=stored_enactment_ms,
+        amendment_date=drifted_amendment_ms,
+    )
+
+    report = sync_law_bs()
+
+    updated_parent = get_asset_by_uuid(law_client, "enumerations", parent["id"])
+    assert updated_parent is not None
+    actual_enactment_ms = coerce_utc_midnight_ms(
+        updated_parent.get("customProperties", {}).get("enactment_date")
+    )
+    actual_amendment_ms = coerce_utc_midnight_ms(
+        updated_parent.get("customProperties", {}).get("amendment_date")
+    )
+    assert actual_enactment_ms == expected_enactment_ms
+    assert actual_amendment_ms == expected_amendment_ms
     assert report["counts"]["errors"] == 0

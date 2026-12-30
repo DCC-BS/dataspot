@@ -456,7 +456,7 @@ def _force_parent_xml_url_mismatch(
     return drifted_xml_url
 
 
-def _force_parent_version_active_since_drift(
+def _force_parent_amendment_date_drift(
     law_client: LAWClient, parent_asset: Dict[str, Any]
 ) -> None:
     law_id = str(parent_asset.get("id") or "").strip()
@@ -464,9 +464,10 @@ def _force_parent_version_active_since_drift(
     xml_url = str(parent_asset.get("xml_url") or "").strip()
     if not law_id or not systematic_number or not xml_url:
         raise AssertionError(
-            "Cannot force version_active_since drift: parent must have id, systematic_number, and xml_url"
+            "Cannot force amendment_date drift: parent must have id, systematic_number, and xml_url"
         )
     drifted_ms = 946684800000  # 2000-01-01T00:00:00Z; unlikely to be a legitimate Fedlex value
+    enactment_date = coerce_utc_midnight_ms(parent_asset.get("enactment_date"))
     payload = {
         "_type": "ReferenceObject",
         "label": str(parent_asset.get("label") or "").strip(),
@@ -478,12 +479,13 @@ def _force_parent_version_active_since_drift(
             "abbreviation": str(parent_asset.get("abbreviation") or "").strip(),
             "systematic_number": systematic_number,
             "xml_url": xml_url,
-            "version_active_since": drifted_ms,
+            "enactment_date": enactment_date if enactment_date is not None else "",
+            "amendment_date": drifted_ms,
         },
     }
     law_client.update_reference_object(law_id=law_id, data=payload, status=WRITE_STATUS)
     logging.info(
-        "Forced version_active_since drift for law_id=%s systematic_number=%s",
+        "Forced amendment_date drift for law_id=%s systematic_number=%s",
         law_id,
         systematic_number,
     )
@@ -1025,23 +1027,28 @@ def test_case_t6_follow_up_convergence_after_blocking_child_resolved(
     assert second_report["counts"]["errors"] == 0
 
 
-def test_case_g_version_active_since_synced_from_fedlex(
+def test_case_g_dates_synced_from_fedlex(
     law_client: LAWClient,
     law_collection_uuid: str,
 ) -> None:
     fedlex_law, parent = select_live_fedlex_law_present_in_db(law_client, law_collection_uuid)
-    expected_ms = parse_iso_date_utc_midnight_ms(fedlex_law.get("date_applicability"))
+    expected_amendment_ms = parse_iso_date_utc_midnight_ms(fedlex_law.get("date_applicability"))
+    expected_enactment_ms = parse_iso_date_utc_midnight_ms(fedlex_law.get("date_entry_in_force"))
 
-    _force_parent_version_active_since_drift(law_client=law_client, parent_asset=parent)
+    _force_parent_amendment_date_drift(law_client=law_client, parent_asset=parent)
 
     report = sync_law_fedlex_domestic()
 
     updated_parent = get_asset_by_uuid(law_client, "enumerations", parent["id"])
     assert updated_parent is not None
-    actual_ms = coerce_utc_midnight_ms(
-        updated_parent.get("customProperties", {}).get("version_active_since")
+    actual_amendment_ms = coerce_utc_midnight_ms(
+        updated_parent.get("customProperties", {}).get("amendment_date")
     )
-    assert actual_ms == expected_ms
+    actual_enactment_ms = coerce_utc_midnight_ms(
+        updated_parent.get("customProperties", {}).get("enactment_date")
+    )
+    assert actual_amendment_ms == expected_amendment_ms
+    assert actual_enactment_ms == expected_enactment_ms
     assert report["counts"]["errors"] == 0
 
 

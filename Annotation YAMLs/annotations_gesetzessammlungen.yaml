@@ -29,8 +29,11 @@ ReferenceObject:
     abbreviation:
       label: Abkürzung
       labelEn: Abbreviation
-    version_active_since:
+    enactment_date:
       label: In Kraft seit
+      baseType: DATE
+    amendment_date:
+      label: Stand
       baseType: DATE
 
 ReferenceValue:

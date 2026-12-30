@@ -31,7 +31,7 @@ class TestComputeLegalBasisStatus:
         assert (
             compute_legal_basis_status(
                 target_status="DELETENEW",
-                version_active_since_ms=1577836800000,
+                amendment_date_ms=1577836800000,
                 current_as_of_ms=1609459200000,
             )
             == STATUS_REPEALED
@@ -41,47 +41,47 @@ class TestComputeLegalBasisStatus:
         assert (
             compute_legal_basis_status(
                 target_status="WORKING",
-                version_active_since_ms=None,
+                amendment_date_ms=None,
                 current_as_of_ms=1609459200000,
             )
             == STATUS_REPEALED
         )
 
-    def test_published_without_version_active_since_is_unknown(self):
+    def test_published_without_amendment_date_is_unknown(self):
         assert (
             compute_legal_basis_status(
                 target_status=PUBLISHED_STATUS,
-                version_active_since_ms=None,
+                amendment_date_ms=None,
                 current_as_of_ms=1609459200000,
             )
             == STATUS_UNKNOWN
         )
 
-    def test_version_active_since_after_current_as_of_is_changed(self):
+    def test_amendment_date_after_current_as_of_is_changed(self):
         assert (
             compute_legal_basis_status(
                 target_status=PUBLISHED_STATUS,
-                version_active_since_ms=1640995200000,  # 2022-01-01
+                amendment_date_ms=1640995200000,  # 2022-01-01
                 current_as_of_ms=1609459200000,  # 2021-01-01
             )
             == STATUS_CHANGED
         )
 
-    def test_version_active_since_before_current_as_of_is_current(self):
+    def test_amendment_date_before_current_as_of_is_current(self):
         assert (
             compute_legal_basis_status(
                 target_status=PUBLISHED_STATUS,
-                version_active_since_ms=1577836800000,  # 2020-01-01
+                amendment_date_ms=1577836800000,  # 2020-01-01
                 current_as_of_ms=1609459200000,  # 2021-01-01
             )
             == STATUS_CURRENT
         )
 
-    def test_version_active_since_equal_to_current_as_of_is_current(self):
+    def test_amendment_date_equal_to_current_as_of_is_current(self):
         assert (
             compute_legal_basis_status(
                 target_status=PUBLISHED_STATUS,
-                version_active_since_ms=1609459200000,
+                amendment_date_ms=1609459200000,
                 current_as_of_ms=1609459200000,
             )
             == STATUS_CURRENT

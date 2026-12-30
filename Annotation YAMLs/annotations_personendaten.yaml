@@ -56,7 +56,7 @@ Usage:
   properties:
     qualifier:
       label: Aktualität
-      title: Wird automatisch berechnet anhand von «In Kraft seit» der Rechtsgrundlage und dem «Stand» des Verfahrens. Wird i.d.R. einmal täglich berechnet.
+      title: Wird automatisch berechnet anhand von «Stand» der Rechtsgrundlage und dem «Stand» des Verfahrens. Wird i.d.R. einmal täglich berechnet.
       order: 1
       cardinality: ONE
       literals:

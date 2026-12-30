@@ -186,7 +186,7 @@ def create_test_law(
     law_client: LAWClient,
     collection_uuid: str,
     namespace: str,
-    version_active_since_ms: Optional[int],
+    amendment_date_ms: Optional[int],
 ) -> Dict[str, Any]:
     payload = {
         "_type": "ReferenceObject",
@@ -195,7 +195,7 @@ def create_test_law(
         "title": namespace,
         "customProperties": {
             "systematic_number": f"9999.IT.{namespace}",
-            "version_active_since": version_active_since_ms if version_active_since_ms is not None else "",
+            "amendment_date": amendment_date_ms if amendment_date_ms is not None else "",
         },
     }
     law = law_client.create_reference_object(
@@ -366,7 +366,7 @@ def test_repealed_reference_object_is_ausser_kraft(
         law_client=law_client,
         collection_uuid=law_collection_uuid,
         namespace=test_namespace,
-        version_active_since_ms=date_to_utc_midnight_ms(datetime.date(2000, 1, 1)),
+        amendment_date_ms=date_to_utc_midnight_ms(datetime.date(2000, 1, 1)),
     )
     cleanup_manager.register("enumerations", law["id"])
     law_client.mark_reference_object_for_deletion(law["id"])
@@ -397,7 +397,7 @@ def test_repealed_reference_value_is_ausser_kraft_even_if_parent_published(
         law_client=law_client,
         collection_uuid=law_collection_uuid,
         namespace=test_namespace,
-        version_active_since_ms=date_to_utc_midnight_ms(datetime.date(2000, 1, 1)),
+        amendment_date_ms=date_to_utc_midnight_ms(datetime.date(2000, 1, 1)),
     )
     cleanup_manager.register("enumerations", law["id"])
     literal = create_test_literal(law_client=law_client, parent_id=law["id"], namespace=test_namespace)
@@ -418,7 +418,7 @@ def test_repealed_reference_value_is_ausser_kraft_even_if_parent_published(
     assert get_usage_qualifier(vvp_client, usage["id"]) == STATUS_REPEALED
 
 
-def test_published_law_without_version_active_since_is_unbekannt(
+def test_published_law_without_amendment_date_is_unbekannt(
     law_client: LAWClient,
     vvp_client: VVPClient,
     law_collection_uuid: str,
@@ -430,7 +430,7 @@ def test_published_law_without_version_active_since_is_unbekannt(
         law_client=law_client,
         collection_uuid=law_collection_uuid,
         namespace=test_namespace,
-        version_active_since_ms=None,
+        amendment_date_ms=None,
     )
     cleanup_manager.register("enumerations", law["id"])
 
@@ -448,7 +448,7 @@ def test_published_law_without_version_active_since_is_unbekannt(
     assert get_usage_qualifier(vvp_client, usage["id"]) == STATUS_UNKNOWN
 
 
-def test_version_active_since_after_current_as_of_is_geaendert(
+def test_amendment_date_after_current_as_of_is_geaendert(
     law_client: LAWClient,
     vvp_client: VVPClient,
     law_collection_uuid: str,
@@ -460,7 +460,7 @@ def test_version_active_since_after_current_as_of_is_geaendert(
         law_client=law_client,
         collection_uuid=law_collection_uuid,
         namespace=test_namespace,
-        version_active_since_ms=date_to_utc_midnight_ms(datetime.date(2030, 1, 1)),
+        amendment_date_ms=date_to_utc_midnight_ms(datetime.date(2030, 1, 1)),
     )
     cleanup_manager.register("enumerations", law["id"])
 
@@ -478,7 +478,7 @@ def test_version_active_since_after_current_as_of_is_geaendert(
     assert get_usage_qualifier(vvp_client, usage["id"]) == STATUS_CHANGED
 
 
-def test_version_active_since_before_current_as_of_is_aktuell(
+def test_amendment_date_before_current_as_of_is_aktuell(
     law_client: LAWClient,
     vvp_client: VVPClient,
     law_collection_uuid: str,
@@ -490,7 +490,7 @@ def test_version_active_since_before_current_as_of_is_aktuell(
         law_client=law_client,
         collection_uuid=law_collection_uuid,
         namespace=test_namespace,
-        version_active_since_ms=date_to_utc_midnight_ms(datetime.date(2010, 1, 1)),
+        amendment_date_ms=date_to_utc_midnight_ms(datetime.date(2010, 1, 1)),
     )
     cleanup_manager.register("enumerations", law["id"])
 
@@ -508,7 +508,7 @@ def test_version_active_since_before_current_as_of_is_aktuell(
     assert get_usage_qualifier(vvp_client, usage["id"]) == STATUS_CURRENT
 
 
-def test_reference_value_inherits_version_active_since_from_parent(
+def test_reference_value_inherits_amendment_date_from_parent(
     law_client: LAWClient,
     vvp_client: VVPClient,
     law_collection_uuid: str,
@@ -520,7 +520,7 @@ def test_reference_value_inherits_version_active_since_from_parent(
         law_client=law_client,
         collection_uuid=law_collection_uuid,
         namespace=test_namespace,
-        version_active_since_ms=date_to_utc_midnight_ms(datetime.date(2010, 1, 1)),
+        amendment_date_ms=date_to_utc_midnight_ms(datetime.date(2010, 1, 1)),
     )
     cleanup_manager.register("enumerations", law["id"])
     literal = create_test_literal(law_client=law_client, parent_id=law["id"], namespace=test_namespace)
@@ -552,7 +552,7 @@ def test_already_correct_status_stays_unchanged(
         law_client=law_client,
         collection_uuid=law_collection_uuid,
         namespace=test_namespace,
-        version_active_since_ms=date_to_utc_midnight_ms(datetime.date(2010, 1, 1)),
+        amendment_date_ms=date_to_utc_midnight_ms(datetime.date(2010, 1, 1)),
     )
     cleanup_manager.register("enumerations", law["id"])
 

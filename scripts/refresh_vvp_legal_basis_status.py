@@ -40,11 +40,11 @@ def _normalize_literal_status(value: Any) -> Optional[str]:
 
 def build_law_target_index(assets: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     """
-    Build an id -> {"status": str, "version_active_since": Optional[int]} map covering every
+    Build an id -> {"status": str, "amendment_date": Optional[int]} map covering every
     ReferenceObject and ReferenceValue in the Gesetzessammlungen scheme.
 
-    Custom properties are flat on Download API assets (e.g. version_active_since at top level).
-    ReferenceValue entries inherit version_active_since from their parent ReferenceObject, looked
+    Custom properties are flat on Download API assets (e.g. amendment_date at top level).
+    ReferenceValue entries inherit amendment_date from their parent ReferenceObject, looked
     up via literalOf (a label, not a UUID, on Download API assets).
     """
     objects_by_label: Dict[str, Dict[str, Any]] = {}
@@ -58,7 +58,7 @@ def build_law_target_index(assets: List[Dict[str, Any]]) -> Dict[str, Dict[str, 
             continue
         entry = {
             "status": str(asset.get("status") or "").strip(),
-            "version_active_since": coerce_utc_midnight_ms(asset.get("version_active_since")),
+            "amendment_date": coerce_utc_midnight_ms(asset.get("amendment_date")),
         }
         index[asset_id] = entry
         label = asset.get("label")
@@ -80,7 +80,7 @@ def build_law_target_index(assets: List[Dict[str, Any]]) -> Dict[str, Dict[str, 
             continue
         index[asset_id] = {
             "status": str(asset.get("status") or "").strip(),
-            "version_active_since": parent_entry["version_active_since"],
+            "amendment_date": parent_entry["amendment_date"],
         }
         mapped_values += 1
 
@@ -128,7 +128,7 @@ def fetch_personendaten_law_usages(vvp_client: VVPClient) -> List[Dict[str, Any]
 
 def compute_legal_basis_status(
     target_status: str,
-    version_active_since_ms: Optional[int],
+    amendment_date_ms: Optional[int],
     current_as_of_ms: int,
 ) -> str:
     """
@@ -143,10 +143,10 @@ def compute_legal_basis_status(
     if target_status != PUBLISHED_STATUS:
         return STATUS_REPEALED
 
-    if version_active_since_ms is None:
+    if amendment_date_ms is None:
         return STATUS_UNKNOWN
 
-    if version_active_since_ms > current_as_of_ms:
+    if amendment_date_ms > current_as_of_ms:
         return STATUS_CHANGED
 
     return STATUS_CURRENT
@@ -239,7 +239,7 @@ def refresh_vvp_legal_basis_status() -> Dict[str, Any]:
 
             new_status = compute_legal_basis_status(
                 target_status=target["status"],
-                version_active_since_ms=target["version_active_since"],
+                amendment_date_ms=target["amendment_date"],
                 current_as_of_ms=current_as_of_ms,
             )
 

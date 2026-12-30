@@ -6,17 +6,19 @@ import os
 import re
 import traceback
 from typing import Any, Dict, List, Optional
+from urllib.parse import quote
 
 import config
 from src.clients.helpers import coerce_utc_midnight_ms, parse_iso_date_utc_midnight_ms
 from src.clients.law_client import LAWClient
-from src.common import email_helpers
+from src.common import email_helpers, requests_get
 from src.ods_client import ODSClient
 
 
 ODS_DATASET_ID = "100354"
 ODS_BATCH_SIZE = 100
 WRITE_STATUS = "PUBLISHED"
+BS_LAW_JSON_URL = "https://www.gesetzessammlung.bs.ch/api/de/texts_of_law/{systematic_number}"
 
 
 def normalize_systematic_number(value: Any) -> str:
@@ -181,6 +183,25 @@ def fetch_active_laws_from_ods(
     return laws
 
 
+def fetch_enactment_date_iso(systematic_number: str) -> str:
+    """
+    Read In Kraft seit from the Basel-Stadt Gesetzessammlung JSON API.
+    """
+    encoded_systematic_number = quote(systematic_number, safe="")
+    url = BS_LAW_JSON_URL.format(systematic_number=encoded_systematic_number)
+    response = requests_get(url)
+    payload = response.json()
+    enactment = str(((payload.get("text_of_law") or {}).get("enactment") or "")).strip()
+    if not enactment:
+        raise ValueError(
+            f"Missing text_of_law.enactment for systematic_number={systematic_number}"
+        )
+    logging.info(
+        f"Fetched enactment_date={enactment} for systematic_number={systematic_number}"
+    )
+    return enactment
+
+
 def build_law_cache(
     assets: List[Dict[str, Any]], law_collection_label: str
 ) -> Dict[str, Dict[str, Any]]:
@@ -209,7 +230,8 @@ def build_law_cache(
             "title": asset.get("title", ""),
             "legal_form": asset.get("legal_form", ""),
             "systematic_number": systematic_number,
-            "version_active_since": coerce_utc_midnight_ms(asset.get("version_active_since")),
+            "enactment_date": coerce_utc_midnight_ms(asset.get("enactment_date")),
+            "amendment_date": coerce_utc_midnight_ms(asset.get("amendment_date")),
             "values_by_code": {},
         }
         label = asset["label"]
@@ -267,7 +289,8 @@ def build_reference_object_payload(
     original_url_de: str,
     keywords_de: str = "",
     legal_form: str = "",
-    version_active_since: Optional[int] = None,
+    enactment_date: Optional[int] = None,
+    amendment_date: Optional[int] = None,
 ) -> Dict[str, Any]:
     return {
         "_type": "ReferenceObject",
@@ -277,7 +300,8 @@ def build_reference_object_payload(
         "customProperties": {
             "legal_form": legal_form or "",
             "systematic_number": systematic_number,
-            "version_active_since": version_active_since if version_active_since is not None else "",
+            "enactment_date": enactment_date if enactment_date is not None else "",
+            "amendment_date": amendment_date if amendment_date is not None else "",
         },
     }
 
@@ -399,7 +423,7 @@ def sync_law_bs(max_records: Optional[int] = None) -> Dict[str, Any]:
             title_de = (record.get("title_de") or "").strip()
             original_url_de = (record.get("original_url_de") or "").strip()
             legal_form = (record.get("category_name") or "").strip()
-            version_active_since = parse_iso_date_utc_midnight_ms(record.get("version_active_since"))
+            amendment_date = parse_iso_date_utc_midnight_ms(record.get("version_active_since"))
             raw_keywords = record.get("keywords_de")
             if isinstance(raw_keywords, list):
                 keywords_de = ", ".join(str(v) for v in raw_keywords if v is not None).strip()
@@ -419,16 +443,43 @@ def sync_law_bs(max_records: Optional[int] = None) -> Dict[str, Any]:
                 logging.error(error_msg)
                 continue
 
+            existing_law = law_cache.get(systematic_number)
+            enactment_date = None
+            needs_json_fetch = (
+                not existing_law
+                or existing_law.get("enactment_date") is None
+                or existing_law.get("amendment_date") != amendment_date
+            )
+            if needs_json_fetch:
+                try:
+                    enactment_iso = fetch_enactment_date_iso(systematic_number)
+                    enactment_date = parse_iso_date_utc_midnight_ms(enactment_iso)
+                    if enactment_date is None:
+                        raise ValueError(
+                            f"Could not parse enactment_date '{enactment_iso}' "
+                            f"for systematic_number={systematic_number}"
+                        )
+                except Exception as exc:
+                    report["counts"]["errors"] += 1
+                    error_msg = (
+                        f"Failed to fetch enactment_date for systematic_number={systematic_number}: {str(exc)}"
+                    )
+                    report["errors"].append(error_msg)
+                    logging.error(error_msg)
+                    enactment_date = None
+            else:
+                enactment_date = existing_law.get("enactment_date")
+
             desired_law = build_reference_object_payload(
                 systematic_number=systematic_number,
                 title_de=title_de,
                 original_url_de=original_url_de,
                 keywords_de=keywords_de,
                 legal_form=legal_form,
-                version_active_since=version_active_since,
+                enactment_date=enactment_date,
+                amendment_date=amendment_date,
             )
 
-            existing_law = law_cache.get(systematic_number)
             current_law_id = None
             current_values_by_code: Dict[str, Dict[str, Any]] = {}
 
@@ -466,9 +517,13 @@ def sync_law_bs(max_records: Optional[int] = None) -> Dict[str, Any]:
                     != normalize_systematic_number(
                         desired_law.get("customProperties", {}).get("systematic_number")
                     )
-                    or existing_law.get("version_active_since")
+                    or existing_law.get("enactment_date")
                     != coerce_utc_midnight_ms(
-                        desired_law.get("customProperties", {}).get("version_active_since")
+                        desired_law.get("customProperties", {}).get("enactment_date")
+                    )
+                    or existing_law.get("amendment_date")
+                    != coerce_utc_midnight_ms(
+                        desired_law.get("customProperties", {}).get("amendment_date")
                     )
                 )
 
