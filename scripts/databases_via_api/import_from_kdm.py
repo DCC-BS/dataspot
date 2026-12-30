@@ -5,6 +5,7 @@ import logging
 import json
 from src.clients.tdm_client import TDMClient
 from src.clients.dnk_client import DNKClient
+from src.clients.helpers import escape_special_chars
 from src.dataspot_auth import DataspotAuth
 from src.common import email_helpers
 from collections import Counter
@@ -49,6 +50,16 @@ _DNK_KDM_COLLECTION_UUID = '7ba1353d-fa2a-463c-916a-336c17efb506' # CHANGE ME - 
 STATUS_ON_INSERT = 'WORKING' # PUBLISHED
 STATUS_ON_UPDATE = 'WORKING' # PUBLISHED
 STATUS_ON_DELETE = None # None: Delete directly
+
+KDM_DATATYPE_MAPPING = {
+    "boolean": "Ja/Nein",
+    "date": "Datum",
+    "datetime": "Zeitpunkt",
+    "link": "URL",
+    "number": "Ganzzahl",
+    "steuerwert": "Dezimalzahl",
+    "string": "Text",
+}
 
 # --- SETUP ---
 dataspot_auth = DataspotAuth()
@@ -395,13 +406,19 @@ def transform_to_datenprodukte_json(
         for attribute in logical_attributes_of_entity:
             logical_attribute_name = attribute['name']
             logical_attribute_label = attribute.get('label', f"({logical_attribute_name})") # Fill in missing values
+            dbo_attribute_path = f"/Datenbankobjekte/{LOGICAL_MODEL_PATH}/{logical_entity_name}/{logical_attribute_name}"
+            datentyp = attribute['datentyp']
+            if datentyp in KDM_DATATYPE_MAPPING:
+                composed_of = f"/Datentypen (fachlich)/{escape_special_chars(KDM_DATATYPE_MAPPING[datentyp])}"
+            else:
+                composed_of = f"{datentyp} (KDM)"
 
             item = {
                 "_type": "Composition",
                 "componentOf": f"{logical_entity_name} (KDM)",
                 "actualLabel": attribute.get('label', ''),
                 "label": logical_attribute_label,
-                "composedOf": f"/Datenbankobjekte/{LOGICAL_MODEL_PATH}/{logical_entity_name}/{logical_attribute_name}",
+                "composedOf": composed_of,
                 "order": attribute['id'],
                 "title": "",
                 "description": "",
@@ -422,6 +439,11 @@ def transform_to_datenprodukte_json(
                     }
                 duplicate_groups_by_key[group_key]["attribute_ids"].append(attribute["id"])
             transformed_data.append(item)
+            transformed_data.append({
+                "_type": "Derivation",
+                "derivedTo": f"{logical_entity_name} (KDM)/{item['label']}",
+                "derivedFrom": dbo_attribute_path,
+            })
         #print(f"Datenprodukt '{logical_entity_name}' has {len(current_data_owners)} Data Owners: {current_data_owners}")
 
     # 4. Deployment
