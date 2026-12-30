@@ -441,7 +441,10 @@ def transform_to_datenprodukte_json(
             transformed_data.append(item)
             transformed_data.append({
                 "_type": "Derivation",
-                "derivedTo": f"{logical_entity_name} (KDM)/{item['label']}",
+                "derivedTo": (
+                    f"{escape_special_chars(f'{logical_entity_name} (KDM)')}/"
+                    f"{escape_special_chars(item['label'])}"
+                ),
                 "derivedFrom": dbo_attribute_path,
             })
         #print(f"Datenprodukt '{logical_entity_name}' has {len(current_data_owners)} Data Owners: {current_data_owners}")
