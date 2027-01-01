@@ -57,7 +57,7 @@ BusinessAttribute:
       title:
         de: Vertraulichkeitsstufe des Attributs
       layout:
-        position: 10
+        position: 1010
       # Leave keys ("1", "2", ...) as they are for now: FGI use them for internal mappings (source: Loris Hubler)
       literals:
         "1":
@@ -91,7 +91,7 @@ BusinessAttribute:
             de: Nein
           order: 2
       layout:
-        position: 20
+        position: 1020
     historicized:
       label:
         de: Historisierung
