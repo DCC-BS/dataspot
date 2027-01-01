@@ -614,12 +614,18 @@ Person:
     email:
       label:
         de: E-Mail (bitte leer lassen)
+      layout:
+        hidden: true
     telephone:
       label:
         de: Telefon (bitte leer lassen)
+      layout:
+        hidden: true
     url:
       label:
         de: Kontaktseite (bitte leer lassen)
+      layout:
+        hidden: true
   customProperties:
     email_custom_property:
       label:
