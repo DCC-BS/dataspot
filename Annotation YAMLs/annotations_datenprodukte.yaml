@@ -1024,9 +1024,6 @@ Dataset:
             archiveJustification:
               layout:
                 hidden: true
-            legalFoundation:
-              layout:
-                hidden: true
             i14y_dataset_landingPage:
               layout:
                 hidden: true
@@ -1364,16 +1361,6 @@ Dataset:
       baseType: TEXT
       layout:
         position: 1440
-    legalFoundation:
-      # TODO: REMOVE
-      label:
-        de: Rechtliche Grundlagen
-      title:
-        de: Rechtlicher Rahmen, der die Veröffentlichung dieses Datenprodukts begründet. Die konkreten Rechtsnormen können via *Herkunft von* referenziert werden.
-      layout:
-        position: 1150
-        hidden: true
-      baseType: TEXT
     publish_on_i14y:
       label:
         de: Auf I14Y veröffentlichen
