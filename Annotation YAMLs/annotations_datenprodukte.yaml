@@ -317,7 +317,7 @@ Dataset:
                 de: Format
               layout:
                 align: start
-                position: 500
+                position: 1500
               literals:
                 XLSX:
                   label:
@@ -350,7 +350,7 @@ Dataset:
                 de: "Der exakte Name der Datei, inkl. Dateinamenerweiterung (z.B. data.xlsx)"
               layout:
                 align: end
-                position: 501
+                position: 1501
 
 ## GEO ##
         GEO:
@@ -910,7 +910,7 @@ Dataset:
                 de: "Internetadresse des primären Endpunktes der API. Beispiel: https://.../api/1.0/"
               layout:
                 width: 6
-                position: 10
+                position: 1010
               mandatory: true
               baseType: STRING
             i14y_api_endpointDescription:
@@ -921,7 +921,7 @@ Dataset:
                 de: Internetadresse der Dokumentationen des primären Endpunktes.
               layout:
                 width: 6
-                position: 12
+                position: 1012
               baseType: STRING
             mcp_server_url:
               label:
@@ -930,7 +930,7 @@ Dataset:
                 de: Internetadresse des MCP-Server
               baseType: STRING
               layout:
-                position: 14
+                position: 1014
             i14y_api_landingPage:
               label:
                 de: Landing page (API)
@@ -939,14 +939,14 @@ Dataset:
                 de: Link zu jener Webseite, auf welcher die API detailliert beschrieben wird.
               layout:
                 width: 12
-                position: 20
+                position: 1020
             i14y_api_accessRights:
               label:
                 de: Zugriffsrechte (API)
                 en: Access rights
               layout:
                 width: 6
-                position: 30
+                position: 1030
               mandatory: true
               literals:
                 http://publications.europa.eu/resource/authority/access-right/PUBLIC:
@@ -1050,7 +1050,7 @@ Dataset:
               baseType: STRING
               layout:
                 width: 6
-                position: 45
+                position: 1045
             stata_search_product:
               label:
                 de: Produkt
@@ -1058,14 +1058,14 @@ Dataset:
                 de: Spezifizierung des Produkts. Heisst Suchprodukt in der StatApp
               layout:
                 width: 6
-                position: 20
+                position: 1020
               baseType: STRING
             stata_theme:
               label:
                 de: Thema
               layout:
                 width: 6
-                position: 25
+                position: 1025
               baseType: STRING
             stata_next_update:
               label:
@@ -1073,7 +1073,7 @@ Dataset:
               baseType: DATE
               layout:
                 width: 6
-                position: 40
+                position: 1040
             stata_zeitreihe_start_jahr:
               label:
                 de: Start Zeitreihe
@@ -1082,7 +1082,7 @@ Dataset:
               baseType: INTEGER
               layout:
                 width: 6
-                position: 30
+                position: 1030
             stata_zeitreihe_ende_jahr:
               label:
                 de: Ende Zeitreihe
@@ -1091,7 +1091,7 @@ Dataset:
               baseType: INTEGER
               layout:
                 width: 6
-                position: 35
+                position: 1035
 
 ## CUSTOM PROPERTIES ##
 
@@ -1111,7 +1111,7 @@ Dataset:
       title:
         de: Der tatsächliche Name ist normalerweise gleich wie der Name. Sie können jedoch verschieden sein, wenn dem Namen eine Klammer hinzugefügt wurde um Namens-Kollisionen unter Datenprodukten zu vermeiden.
       layout:
-        position: 10
+        position: 1010
       baseType: STRING
     lastUpdate:
       label:
@@ -1119,7 +1119,7 @@ Dataset:
       title:
         de: Datum der letzten Aktualisierung oder Änderung des Datenprodukts
       layout:
-        position: 110
+        position: 1110
       baseType: DATE
     creationDate:
       label:
@@ -1127,7 +1127,7 @@ Dataset:
       title:
         de: Datum, an dem das Datenprodukt zum ersten Mal erstellt und gespeichert wurde.
       layout:
-        position: 120
+        position: 1120
       baseType: DATE
     publicationDate:
       label:
@@ -1135,7 +1135,7 @@ Dataset:
       title:
         de: Datum, an dem das Datenprodukt erstmals zugänglich gemacht wurde.
       layout:
-        position: 125
+        position: 1125
       baseType: DATE
     personalData:
       label:
@@ -1143,7 +1143,7 @@ Dataset:
       title:
         de: Das Datenprodukt enthält Personendaten.
       layout:
-        position: 230
+        position: 1230
       cardinality: MANY
       literals:
         none:
@@ -1176,7 +1176,7 @@ Dataset:
       title:
         de: Einstufung des Schutzbedarfs des Datenprodukts gemäss Schutzbedarfsanalyse
       layout:
-        position: 240
+        position: 1240
       literals:
         "1":
           label:
@@ -1196,7 +1196,7 @@ Dataset:
       title:
         de: Vertraulichkeitsstufe des Datenprodukts
       layout:
-        position: 250
+        position: 1250
       # Leave keys ("1", "2", ...) as they are for now: FGI use them for internal mappings (source: Loris Hubler)
       literals:
         "1":
@@ -1222,7 +1222,7 @@ Dataset:
         de: Kategorie der Begründung für eingeschränkten Zugang zum Datenprodukt
       cardinality: MANY
       layout:
-        position: 254
+        position: 1254
       literals:
         person_data:
           label:
@@ -1275,7 +1275,7 @@ Dataset:
         de: Bemerkungen für eingeschränkten Zugang zum Datenprodukt
       baseType: TEXT
       layout:
-        position: 255
+        position: 1255
     usageRestriction:
       label:
         de: Nutzungseinschränkung
@@ -1283,7 +1283,7 @@ Dataset:
         de: Beschreibung von Einschränkungen, welche für die Nutzung des Datenprodukts besteht (z.B. aufgrund der Qualität des Datenprodukts).
       baseType: TEXT
       layout:
-        position: 260
+        position: 1260
     historicized:
       label:
         de: Historisierung
@@ -1299,7 +1299,7 @@ Dataset:
             de: Nein
           order: 2
       layout:
-        position: 320
+        position: 1320
     historicizedSince:
       label:
         de: Historisierung seit wann
@@ -1307,7 +1307,7 @@ Dataset:
         de: Datum, ab dem eine Änderung des Datenprodukts festgehalten wird. Datum, ab dem es frühere Versionen des Datenprodukts gibt.
       baseType: DATE
       layout:
-        position: 330
+        position: 1330
     historicizationType:
       label:
         de: Art der Historisierung
@@ -1315,7 +1315,7 @@ Dataset:
         de: Art des Festhaltens einer Änderung des Datenprodukts (Snapshots etc.)
       baseType: STRING
       layout:
-        position: 340
+        position: 1340
     retentionPeriod:
       label:
         de: Aufbewahrungsfrist (Jahre)
@@ -1323,7 +1323,7 @@ Dataset:
         de: Entscheid Aufbewahrungsdauer der Historisierung in Jahren (Frist beginnt mit Erstellungsdatum)
       baseType: INTEGER
       layout:
-        position: 350
+        position: 1350
     retentionJustification:
       label:
         de: Begründung für Aufbewahrungsfrist
@@ -1331,7 +1331,7 @@ Dataset:
         de: Begründung und Bemerkung zur Aufbewahrunsgfrist
       baseType: STRING
       layout:
-        position: 360
+        position: 1360
     archived:
       label:
         de: Archivierung
@@ -1347,7 +1347,7 @@ Dataset:
             de: Nein
           order: 2
       layout:
-        position: 420
+        position: 1420
     archiveDetails:
       label:
         de: Bemerkungen zur Archivierung
@@ -1355,7 +1355,7 @@ Dataset:
         de: Nach welchen Kriterien wird das Datenprodukt archiviert?
       baseType: TEXT
       layout:
-        position: 430
+        position: 1430
     archiveJustification:
       label:
         de: Begründung für Archivierung
@@ -1363,7 +1363,7 @@ Dataset:
         de: Begründung der Archivwürdigkeit
       baseType: TEXT
       layout:
-        position: 440
+        position: 1440
     legalFoundation:
       # TODO: REMOVE
       label:
@@ -1371,7 +1371,7 @@ Dataset:
       title:
         de: Rechtlicher Rahmen, der die Veröffentlichung dieses Datenprodukts begründet. Die konkreten Rechtsnormen können via *Herkunft von* referenziert werden.
       layout:
-        position: 150
+        position: 1150
         hidden: true
       baseType: TEXT
     publish_on_i14y:
@@ -1471,7 +1471,7 @@ Composition:
         de: Gibt an, ob das Attribut erforderlich ist.
         en: Indicates if the attribute is required
       layout:
-        position: 10
+        position: 1010
       literals:
         OPTIONAL:
           label:
@@ -1772,7 +1772,7 @@ Composition:
       title:
         de: Der tatsächliche Bezeichnung ist normalerweise gleich wie die Bezeichnung. Sie können jedoch verschieden sein, wenn der Bezeichnung eine Klammer hinzugefügt wurde um Bezeichnungs-Kollisionen von Bestandteilen innerhalb eines Datenproduktes zu vermeiden.
       layout:
-        position: 800
+        position: 1800
       baseType: STRING
     customId:
       label:
@@ -1780,7 +1780,7 @@ Composition:
       title:
         de: Datenprodukt-spezifische ID, z.B. die ID im Kantonalen Datenmarkt (KDM)
       layout:
-        position: 850
+        position: 1850
       baseType: STRING
 
 ## DISTRIBUTION ##
