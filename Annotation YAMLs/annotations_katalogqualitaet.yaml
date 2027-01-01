@@ -1,4 +1,5 @@
 # Katalogqualität
 
 QualityModel:
-  label: Qualitätsmodell
+  label:
+    de: Qualitätsmodell | Qualitätsmodelle

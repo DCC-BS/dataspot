@@ -1,4 +1,5 @@
 # Datentypen (technisch)
 
 DataDomainModel:
-  label: Datentypmodell
+  label:
+    de: Datentypmodell | Datentypmodelle

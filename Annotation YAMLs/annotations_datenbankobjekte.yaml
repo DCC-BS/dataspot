@@ -1,110 +1,142 @@
 # Datenbankobjekte
 
 UmlModel:
-  label: Datenbankobjektverzeichnis
+  label:
+    de: Datenbankobjektverzeichnis
 
 UmlAttribute:
   properties:
     identifying:
-      label: Primärschlüssel
-      title: Das Kennzeichen, das angibt, ob dieses Attribut Teil eines Primärschlüssels ist. Der Primärschlüssel ist ein Attribut oder eine Kombination von Attributen eines Datenbankobjekts, das jeden Eintrag eindeutig identifiziert.
+      label:
+        de: Primärschlüssel
+      title:
+        de: Das Kennzeichen, das angibt, ob dieses Attribut Teil eines Primärschlüssels ist. Der Primärschlüssel ist ein Attribut oder eine Kombination von Attributen eines Datenbankobjekts, das jeden Eintrag eindeutig identifiziert.
       baseType: BOOLEAN
   customProperties:
     primaryCollection:
-      label: Primärerhebung
-      title: Dieses Attribut enthält Daten aus eigener Erhebung.
+      label:
+        de: Primärerhebung
+      title:
+        de: Dieses Attribut enthält Daten aus eigener Erhebung.
       literals:
         yes:
-          label: Ja
+          label:
+            de: Ja
           order: 1
         no:
-          label: Nein
+          label:
+            de: Nein
           order: 2
 
 UmlClass:
-  label: Datenbankobjekt
-  plural: Datenbankobjekte
-  title: "Datenbankobjekte sind die technischen Objekte, die tatsächlich in Dateien und Datenbanken gespeichert sind. Dazu zählen beispielsweise konkrete Dateinamen oder Datenbanken und ähnliche technische Strukturen, welche die konkrete Implementierung der Daten darstellen."
+  label:
+    de: Datenbankobjekt | Datenbankobjekte
+  title:
+    de: "Datenbankobjekte sind die technischen Objekte, die tatsächlich in Dateien und Datenbanken gespeichert sind. Dazu zählen beispielsweise konkrete Dateinamen oder Datenbanken und ähnliche technische Strukturen, welche die konkrete Implementierung der Daten darstellen."
   properties:
     stereotype:
-      label: Typ
+      label:
+        de: Typ
       literals:
 
         file:
-          label: Datei
-          labelEn: file
+          label:
+            de: Datei
+            en: file
           order: 1
           customProperties:
             fileFormat:
-              label: Dateiformat
-              labelEn: file format
+              label:
+                de: Dateiformat
+                en: file format
               literals:
                 csv:
-                  label: csv
+                  label:
+                    de: csv
                   order: 10
                 json:
-                  label: json
+                  label:
+                    de: json
                   order: 20
                 pdf:
-                  label: pdf
+                  label:
+                    de: pdf
                   order: 30
                 shape:
-                  label: shape
+                  label:
+                    de: shape
                   order: 40
                 xls:
-                  label: xls
+                  label:
+                    de: xls
                   order: 50
                 xlsx:
-                  label: xlsx
+                  label:
+                    de: xlsx
                   order: 60
                 xml:
-                  label: xml
+                  label:
+                    de: xml
                   order: 70
 
         ogd_dataset_manual:
-          label: OGD-Datensatz
-          labelEn: OGD dataset
+          label:
+            de: OGD-Datensatz
+            en: OGD dataset
           order: 50
           customProperties:
             odsDataportalLink:
-              label: Datenportal-Link
+              label:
+                de: Datenportal-Link
               baseType: STRING
-              order: 50
+              layout:
+                position: 50
               readOnly: true
             odsDataportalId:
-              label: Datenportal-Identifikation
+              label:
+                de: Datenportal-Identifikation
               baseType: STRING
-              order: 60
+              layout:
+                position: 60
               readOnly: true
 
         ogd_dataset:
-          label: OGD-Datensatz (automatisch generiert)
-          labelEn: OGD dataset (automatically generated)
+          label:
+            de: OGD-Datensatz (automatisch generiert)
+            en: OGD dataset (automatically generated)
           order: 51
           customProperties:
             odsDataportalLink:
-              label: Datenportal-Link
+              label:
+                de: Datenportal-Link
               baseType: STRING
-              order: 50
+              layout:
+                position: 50
               readOnly: true
             odsDataportalId:
-              label: Datenportal-Identifikation
+              label:
+                de: Datenportal-Identifikation
               baseType: STRING
-              order: 60
+              layout:
+                position: 60
               readOnly: true
 
         kdm_logical_entity:
-          label: Logische Entität (KDM)
+          label:
+            de: Logische Entität (KDM)
           order: 60
           customProperties:
             kdm_id:
-              label: Id (KDM)
+              label:
+                de: Id (KDM)
               baseType: INTEGER
 
         kdm_physical_entity:
-          label: Physische Entität (KDM)
+          label:
+            de: Physische Entität (KDM)
           order: 65
           customProperties:
             kdm_id:
-              label: Id (KDM)
+              label:
+                de: Id (KDM)
               baseType: INTEGER

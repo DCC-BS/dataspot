@@ -4,41 +4,50 @@ ReferenceDataModel:
   icon: section
 
 ReferenceObject:
-  label: Erlass
-  plural: Erlasse
-  gender: m
-  title: Ein Erlass ist ein rechtlich verbindlicher Rechtstext. Er ist ein Oberbegriff für Gesetze, Verordnungen und ähnliche rechtsetzende Akte.
+  label:
+    de: Erlass | Erlasse
+  title:
+    de: Ein Erlass ist ein rechtlich verbindlicher Rechtstext. Er ist ein Oberbegriff für Gesetze, Verordnungen und ähnliche rechtsetzende Akte.
   properties:
     label:
-      label: Erlasstitel
+      label:
+        de: Erlasstitel
     title:
-      label: Kurztitel, Abkürzung
+      label:
+        de: Kurztitel, Abkürzung
   customProperties:
     legal_form:
-      label: Rechtsform
-      labelEn: Legal form
+      label:
+        de: Rechtsform
+        en: Legal form
     systematic_number:
-      label: Kennung
+      label:
+        de: Kennung
       mandatory: true
     xml_url:
-      label: XML URL
-      labelEn: XML URL
+      label:
+        de: XML URL
+        en: XML URL
     short_title:
-      label: Kurztitel
-      labelEn: Short title
+      label:
+        de: Kurztitel
+        en: Short title
     abbreviation:
-      label: Abkürzung
-      labelEn: Abbreviation
+      label:
+        de: Abkürzung
+        en: Abbreviation
     enactment_date:
-      label: In Kraft seit
+      label:
+        de: In Kraft seit
       baseType: DATE
     amendment_date:
-      label: Stand
+      label:
+        de: Stand
       baseType: DATE
 
 ReferenceValue:
-  label: Rechtsnorm
-  plural: Rechtsnormen
-  gender: f
-  title: Eine Rechtsnorm ist eine verbindliche rechtliche Regel. Sie legt fest, was gilt, und steht oft in Artikeln, Paragraphen oder ähnlichen Bestimmungen.
+  label:
+    de: Rechtsnorm | Rechtsnormen
+  title:
+    de: Eine Rechtsnorm ist eine verbindliche rechtliche Regel. Sie legt fest, was gilt, und steht oft in Artikeln, Paragraphen oder ähnlichen Bestimmungen.
   icon: list-ol

@@ -1,25 +1,26 @@
 # Datenräume
 
 DataCatalog:
-  label: Datenraumverzeichnis
-  plural: Datenraumverzeichnisse
+  label:
+    de: Datenraumverzeichnis | Datenraumverzeichnisse
   icon: cubes
 
 Dataset:
-  label: Element
-  plural: Elemente
+  label:
+    de: Element | Elemente
   icon: cube
 
 SubDataset:
-  label: Teilelement
-  plural: Teilelemente
+  label:
+    de: Teilelement | Teilelemente
 
 Collection:
   properties:
     stereotype:
-      label: Typ
+      label:
+        de: Typ
       literals:
         DATA_SPACE:
-          label: Datenraum
-          plural: Datenräume
+          label:
+            de: Datenraum | Datenräume
           icon: cubes

@@ -1,62 +1,84 @@
 # Glossar
 
 BusinessDataModel:
-  label: Glossar
+  label:
+    de: Glossar
   icon: book
 
 BusinessObject:
-  label: Begriff
-  plural: Begriffe
-  title: Begriff
+  label:
+    de: Begriff | Begriffe
+  title:
+    de: Begriff
   icon: square
   properties:
     description:
-      hidden: true
+      layout:
+        hidden: true
     tags:
-      hidden: true
+      layout:
+        hidden: true
     synonyms:
-      hidden: true
+      layout:
+        hidden: true
     examples:
-      hidden: true
+      layout:
+        hidden: true
     subtypeOf:
-      hidden: true
+      layout:
+        hidden: true
     dataProtectionCategory:
-      hidden: true
+      layout:
+        hidden: true
     stereotype:
-      label: Begriff-Typ
+      label:
+        de: Begriff-Typ
       literals:
         DATASPOT_INTERNAL:
-          label: dataspot.-Begriff
-          title: dataspot.-interner Begriff
+          label:
+            de: dataspot.-Begriff
+          title:
+            de: dataspot.-interner Begriff
           icon: book-open
   customProperties:
     definition:
-      label: Definition
+      label:
+        de: Definition
       baseType: TEXT
-      width: 2
-      order: 1
+      layout:
+        width: 12
+        position: 1
     source:
-      label: Quelle
+      label:
+        de: Quelle
       baseType: TEXT
-      width: 2
-      order: 2
+      layout:
+        width: 12
+        position: 2
     source_1:
-      label: Quelle [1]
+      label:
+        de: Quelle [1]
       baseType: TEXT
-      width: 2
-      order: 4
+      layout:
+        width: 12
+        position: 4
     source_2:
-      label: Quelle [2]
+      label:
+        de: Quelle [2]
       baseType: TEXT
-      width: 2
-      order: 6
+      layout:
+        width: 12
+        position: 6
     source_3:
-      label: Quelle [3]
+      label:
+        de: Quelle [3]
       baseType: TEXT
-      width: 2
-      order: 8
+      layout:
+        width: 12
+        position: 8
 
 Collection:
   properties:
     description:
-      hidden: true
+      layout:
+        hidden: true

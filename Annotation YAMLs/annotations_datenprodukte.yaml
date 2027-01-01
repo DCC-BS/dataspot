@@ -1,207 +1,296 @@
 # Datenprodukte
 
 DataCatalog:
-  label: Datenproduktekatalog
+  label:
+    de: Datenproduktekatalog
   icon: box-isometric-tape
 
 SubDataset:
-  label: Subdatenprodukt
-  plural: Subdatenprodukte
-  gender: n
+  label:
+    de: Subdatenprodukt | Subdatenprodukte
 
 Dataset:
-  label: Datenprodukt
-  plural: Datenprodukte
-  gender: n
+  label:
+    de: Datenprodukt | Datenprodukte
 
   groups:
     GEO:
-      label: Geodaten
+      label:
+        de: Geodaten
       order: 50
       icon: location-dot
       defaultState: open
     OGD:
-      label: OGD
+      label:
+        de: OGD
       order: 60
       icon: globe
       defaultState: open
     I14Y:
-      label: I14Y
-      title: Metadaten, welche explizit für die Veröffentlichung auf i14y.admin.ch erfasst werden können
+      label:
+        de: I14Y
+      title:
+        de: Metadaten, welche explizit für die Veröffentlichung auf i14y.admin.ch erfasst werden können
       order: 70
       icon: folder-plus
       defaultState: closed
 
   properties:
     label:
-      label: Name
-      title: Name des Datenprodukts
+      label:
+        de: Name
+      title:
+        de: Name des Datenprodukts
     title:
-      label: Kurzbeschreibung
-      title: Kurzbeschreibung des Datenprodukts. Diese wird in der Übersicht angezeigt und unterstützt die Auffindbarkeit, denn die Suchfunktion sucht auch in diesem Metadatenfeld.
+      label:
+        de: Kurzbeschreibung
+      title:
+        de: Kurzbeschreibung des Datenprodukts. Diese wird in der Übersicht angezeigt und unterstützt die Auffindbarkeit, denn die Suchfunktion sucht auch in diesem Metadatenfeld.
     tags:
-      label: Schlüsselwörter
-      title: Schlüsselwörter, die den Inhalt beschreiben (können für die Suche genutzt werden) (GEMET, Weitere)
+      label:
+        de: Schlüsselwörter
+      title:
+        de: Schlüsselwörter, die den Inhalt beschreiben (können für die Suche genutzt werden) (GEMET, Weitere)
     accrualPeriodicity:
-      label: Aktualisierungszyklus
-      title: Frequenz der Aktualisierung der Attribute im Datenprodukt
+      label:
+        de: Aktualisierungszyklus
+      title:
+        de: Frequenz der Aktualisierung der Attribute im Datenprodukt
       cardinality: ONE
       literals:
         http://publications.europa.eu/resource/authority/frequency/CONT:
-          label: kontinuierlich
-          title: Daten werden ohne Unterbrechung laufend aktualisiert
+          label:
+            de: kontinuierlich
+          title:
+            de: Daten werden ohne Unterbrechung laufend aktualisiert
           order: 1
         http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT:
-          label: ständige Aktualisierung
-          title: Daten werden kontinuierlich nachgeführt, sobald Änderungen verfügbar sind
+          label:
+            de: ständige Aktualisierung
+          title:
+            de: Daten werden kontinuierlich nachgeführt, sobald Änderungen verfügbar sind
           order: 2
         http://publications.europa.eu/resource/authority/frequency/1MIN:
-          label: minütlich
-          title: Daten werden jede Minute aktualisiert
+          label:
+            de: minütlich
+          title:
+            de: Daten werden jede Minute aktualisiert
           order: 3
         http://publications.europa.eu/resource/authority/frequency/5MIN:
-          label: alle fünf Minuten
-          title: Daten werden alle fünf Minuten aktualisiert
+          label:
+            de: alle fünf Minuten
+          title:
+            de: Daten werden alle fünf Minuten aktualisiert
           order: 4
         http://publications.europa.eu/resource/authority/frequency/10MIN:
-          label: alle zehn Minuten
-          title: Daten werden alle zehn Minuten aktualisiert
+          label:
+            de: alle zehn Minuten
+          title:
+            de: Daten werden alle zehn Minuten aktualisiert
           order: 5
         http://publications.europa.eu/resource/authority/frequency/15MIN:
-          label: viertelstündlich
-          title: Daten werden alle 15 Minuten aktualisiert
+          label:
+            de: viertelstündlich
+          title:
+            de: Daten werden alle 15 Minuten aktualisiert
           order: 6
         http://publications.europa.eu/resource/authority/frequency/30MIN:
-          label: halbstündlich
-          title: Daten werden alle 30 Minuten aktualisiert
+          label:
+            de: halbstündlich
+          title:
+            de: Daten werden alle 30 Minuten aktualisiert
           order: 7
         http://publications.europa.eu/resource/authority/frequency/HOURLY:
-          label: stündlich
-          title: Daten werden jede Stunde aktualisiert
+          label:
+            de: stündlich
+          title:
+            de: Daten werden jede Stunde aktualisiert
           order: 8
         http://publications.europa.eu/resource/authority/frequency/BIHOURLY:
-          label: alle zwei Stunden
-          title: Daten werden alle zwei Stunden aktualisiert
+          label:
+            de: alle zwei Stunden
+          title:
+            de: Daten werden alle zwei Stunden aktualisiert
           order: 9
         http://publications.europa.eu/resource/authority/frequency/TRIHOURLY:
-          label: alle drei Stunden
-          title: Daten werden alle drei Stunden aktualisiert
+          label:
+            de: alle drei Stunden
+          title:
+            de: Daten werden alle drei Stunden aktualisiert
           order: 10
         http://publications.europa.eu/resource/authority/frequency/12HRS:
-          label: alle zwölf Stunden
-          title: Daten werden zweimal täglich (alle 12 Stunden) aktualisiert
+          label:
+            de: alle zwölf Stunden
+          title:
+            de: Daten werden zweimal täglich (alle 12 Stunden) aktualisiert
           order: 11
         http://publications.europa.eu/resource/authority/frequency/DAILY:
-          label: täglich
-          title: Daten werden einmal pro Tag aktualisiert
+          label:
+            de: täglich
+          title:
+            de: Daten werden einmal pro Tag aktualisiert
           order: 12
         http://publications.europa.eu/resource/authority/frequency/DAILY_2:
-          label: zweimal täglich
-          title: Daten werden zweimal pro Tag aktualisiert
+          label:
+            de: zweimal täglich
+          title:
+            de: Daten werden zweimal pro Tag aktualisiert
           order: 13
         http://publications.europa.eu/resource/authority/frequency/WEEKLY:
-          label: wöchentlich
-          title: Daten werden einmal pro Woche aktualisiert
+          label:
+            de: wöchentlich
+          title:
+            de: Daten werden einmal pro Woche aktualisiert
           order: 14
         http://publications.europa.eu/resource/authority/frequency/WEEKLY_2:
-          label: zweimal pro Woche
-          title: Daten werden zweimal pro Woche aktualisiert
+          label:
+            de: zweimal pro Woche
+          title:
+            de: Daten werden zweimal pro Woche aktualisiert
           order: 15
         http://publications.europa.eu/resource/authority/frequency/WEEKLY_3:
-          label: dreimal pro Woche
-          title: Daten werden dreimal pro Woche aktualisiert
+          label:
+            de: dreimal pro Woche
+          title:
+            de: Daten werden dreimal pro Woche aktualisiert
           order: 16
         http://publications.europa.eu/resource/authority/frequency/BIWEEKLY:
-          label: zweiwöchentlich
-          title: Daten werden alle zwei Wochen aktualisiert
+          label:
+            de: zweiwöchentlich
+          title:
+            de: Daten werden alle zwei Wochen aktualisiert
           order: 17
         http://publications.europa.eu/resource/authority/frequency/MONTHLY:
-          label: monatlich
-          title: Daten werden einmal pro Monat aktualisiert
+          label:
+            de: monatlich
+          title:
+            de: Daten werden einmal pro Monat aktualisiert
           order: 18
         http://publications.europa.eu/resource/authority/frequency/MONTHLY_2:
-          label: zweimal im Monat
-          title: Daten werden zweimal pro Monat aktualisiert
+          label:
+            de: zweimal im Monat
+          title:
+            de: Daten werden zweimal pro Monat aktualisiert
           order: 19
         http://publications.europa.eu/resource/authority/frequency/MONTHLY_3:
-          label: dreimal im Monat
-          title: Daten werden dreimal pro Monat aktualisiert
+          label:
+            de: dreimal im Monat
+          title:
+            de: Daten werden dreimal pro Monat aktualisiert
           order: 20
         http://publications.europa.eu/resource/authority/frequency/BIMONTHLY:
-          label: zweimonatlich
-          title: Daten werden alle zwei Monate aktualisiert
+          label:
+            de: zweimonatlich
+          title:
+            de: Daten werden alle zwei Monate aktualisiert
           order: 21
         http://publications.europa.eu/resource/authority/frequency/QUARTERLY:
-          label: vierteljährlich
-          title: Daten werden alle drei Monate (quartalsweise) aktualisiert
+          label:
+            de: vierteljährlich
+          title:
+            de: Daten werden alle drei Monate (quartalsweise) aktualisiert
           order: 22
         http://publications.europa.eu/resource/authority/frequency/ANNUAL_2:
-          label: halbjährlich
-          title: Daten werden zweimal pro Jahr aktualisiert
+          label:
+            de: halbjährlich
+          title:
+            de: Daten werden zweimal pro Jahr aktualisiert
           order: 23
         http://publications.europa.eu/resource/authority/frequency/ANNUAL_3:
-          label: dreimal im Jahr
-          title: Daten werden dreimal pro Jahr aktualisiert
+          label:
+            de: dreimal im Jahr
+          title:
+            de: Daten werden dreimal pro Jahr aktualisiert
           order: 24
         http://publications.europa.eu/resource/authority/frequency/ANNUAL:
-          label: jährlich
-          title: Daten werden einmal pro Jahr aktualisiert
+          label:
+            de: jährlich
+          title:
+            de: Daten werden einmal pro Jahr aktualisiert
           order: 25
         http://publications.europa.eu/resource/authority/frequency/BIENNIAL:
-          label: zweijährlich
-          title: Daten werden alle zwei Jahre aktualisiert
+          label:
+            de: zweijährlich
+          title:
+            de: Daten werden alle zwei Jahre aktualisiert
           order: 26
         http://publications.europa.eu/resource/authority/frequency/TRIENNIAL:
-          label: dreijährlich
-          title: Daten werden alle drei Jahre aktualisiert
+          label:
+            de: dreijährlich
+          title:
+            de: Daten werden alle drei Jahre aktualisiert
           order: 27
         http://publications.europa.eu/resource/authority/frequency/QUADRENNIAL:
-          label: vierjährlich
-          title: Daten werden alle vier Jahre aktualisiert
+          label:
+            de: vierjährlich
+          title:
+            de: Daten werden alle vier Jahre aktualisiert
           order: 28
         http://publications.europa.eu/resource/authority/frequency/QUINQUENNIAL:
-          label: fünfjährlich
-          title: Daten werden alle fünf Jahre aktualisiert
+          label:
+            de: fünfjährlich
+          title:
+            de: Daten werden alle fünf Jahre aktualisiert
           order: 29
         http://publications.europa.eu/resource/authority/frequency/DECENNIAL:
-          label: alle zehn Jahre
-          title: Daten werden alle zehn Jahre aktualisiert
+          label:
+            de: alle zehn Jahre
+          title:
+            de: Daten werden alle zehn Jahre aktualisiert
           order: 30
         http://publications.europa.eu/resource/authority/frequency/BIDECENNIAL:
-          label: alle zwanzig Jahre
-          title: Daten werden alle zwanzig Jahre aktualisiert
+          label:
+            de: alle zwanzig Jahre
+          title:
+            de: Daten werden alle zwanzig Jahre aktualisiert
           order: 31
         http://publications.europa.eu/resource/authority/frequency/TRIDECENNIAL:
-          label: alle dreissig Jahre
-          title: Daten werden alle dreissig Jahre aktualisiert
+          label:
+            de: alle dreissig Jahre
+          title:
+            de: Daten werden alle dreissig Jahre aktualisiert
           order: 32
         http://publications.europa.eu/resource/authority/frequency/AS_NEEDED:
-          label: im Bedarfsfall
-          title: Daten werden bei Bedarf aktualisiert, wenn sie benötigt werden
+          label:
+            de: im Bedarfsfall
+          title:
+            de: Daten werden bei Bedarf aktualisiert, wenn sie benötigt werden
           order: 33
         http://publications.europa.eu/resource/authority/frequency/IRREG:
-          label: unregelmässig
-          title: Daten werden in unregelmässigen Abständen aktualisiert
+          label:
+            de: unregelmässig
+          title:
+            de: Daten werden in unregelmässigen Abständen aktualisiert
           order: 34
         http://publications.europa.eu/resource/authority/frequency/OP_DATPRO:
-          label: Vorläufige Daten
-          title: Vorläufige Daten, die später durch definitive Daten ersetzt werden
+          label:
+            de: Vorläufige Daten
+          title:
+            de: Vorläufige Daten, die später durch definitive Daten ersetzt werden
           order: 35
         http://publications.europa.eu/resource/authority/frequency/OTHER:
-          label: anderer
-          title: Aktualisierungszyklus entspricht keinem der anderen vordefinierten Werte
+          label:
+            de: anderer
+          title:
+            de: Aktualisierungszyklus entspricht keinem der anderen vordefinierten Werte
           order: 36
         http://publications.europa.eu/resource/authority/frequency/UNKNOWN:
-          label: unbekannt
-          title: Der Aktualisierungszyklus ist nicht bekannt
+          label:
+            de: unbekannt
+          title:
+            de: Der Aktualisierungszyklus ist nicht bekannt
           order: 37
         http://publications.europa.eu/resource/authority/frequency/NOT_PLANNED:
-          label: nicht geplant
-          title: Es ist keine Aktualisierung der Daten geplant
+          label:
+            de: nicht geplant
+          title:
+            de: Es ist keine Aktualisierung der Daten geplant
           order: 38
         http://publications.europa.eu/resource/authority/frequency/NEVER:
-          label: niemals
-          title: Die Daten werden niemals aktualisiert
+          label:
+            de: niemals
+          title:
+            de: Die Daten werden niemals aktualisiert
           order: 39
     synonyms:
       layout:
@@ -212,576 +301,797 @@ Dataset:
 
 ## DATENPRODUKT-TYP ##
     stereotype:
-      label: Datenprodukttyp
-      title: Der Datenprodukttyp unterstützt verschiedene Anwendungsfälle und bestimmt damit den Umfang der Metadatenfelder.
+      label:
+        de: Datenprodukttyp
+      title:
+        de: Der Datenprodukttyp unterstützt verschiedene Anwendungsfälle und bestimmt damit den Umfang der Metadatenfelder.
       literals:
         FILE:
-          label: Datei
+          label:
+            de: Datei
           icon: file
           order: 10
           customProperties:
             format:
-              label: Format
-              order: 500
+              label:
+                de: Format
               layout:
                 align: start
+                position: 500
               literals:
                 XLSX:
-                  label: Excel-Arbeitsmappe
-                  title: "Ein Excel-Dokument mit Erweiterung *.xlsx oder *.xls"
+                  label:
+                    de: Excel-Arbeitsmappe
+                  title:
+                    de: "Ein Excel-Dokument mit Erweiterung *.xlsx oder *.xls"
                   order: 10
                 DOCX:
-                  label: Word-Dokument
-                  title: "Ein Word-Dokument mit Erweiterung *.docx oder *.doc"
+                  label:
+                    de: Word-Dokument
+                  title:
+                    de: "Ein Word-Dokument mit Erweiterung *.docx oder *.doc"
                   order: 15
                 PDF:
-                  label: PDF-Dokument
-                  title: "Ein PDF-Dokument mit Erweiterung *.pdf"
+                  label:
+                    de: PDF-Dokument
+                  title:
+                    de: "Ein PDF-Dokument mit Erweiterung *.pdf"
                   order: 30
                 CSV:
-                  label: CSV-Datei
-                  title: "Eine tabellarische Textdatei mit Erweiterung *.csv, *.tsv, ..."
+                  label:
+                    de: CSV-Datei
+                  title:
+                    de: "Eine tabellarische Textdatei mit Erweiterung *.csv, *.tsv, ..."
                   order: 50
             filename:
-              label: Dateiname
-              title: "Der exakte Name der Datei, inkl. Dateinamenerweiterung (z.B. data.xlsx)"
-              order: 501
+              label:
+                de: Dateiname
+              title:
+                de: "Der exakte Name der Datei, inkl. Dateinamenerweiterung (z.B. data.xlsx)"
               layout:
                 align: end
+                position: 501
 
 ## GEO ##
         GEO:
-          label: Geo-Datensatz
+          label:
+            de: Geo-Datensatz
           icon: solid-location-dot
           order: 20
 
           customProperties:
           #GROUP WEITERE GEO INFOS
             geoCategory:
-              label: Geokategorie
-              title: Hauptthema des Datenbestandes nach Geokategorien (eCH-166)
+              label:
+                de: Geokategorie
+              title:
+                de: Hauptthema des Datenbestandes nach Geokategorien (eCH-166)
               group: GEO
-              order: 10
+              layout:
+                position: 10
               cardinality: ONE
               literals:
                 imageryBaseMapsEarthCover:
-                  label: Basiskarten, Bodenbedeckung, Bilddaten
+                  label:
+                    de: Basiskarten, Bodenbedeckung, Bilddaten
                   order: 110
                 location:
-                  label: Ortsangaben, Referenzsysteme
+                  label:
+                    de: Ortsangaben, Referenzsysteme
                   order: 120
                 elevation:
-                  label: Höhen
+                  label:
+                    de: Höhen
                   order: 130
                 boundaries:
-                  label: Politische und administrative Grenzen
+                  label:
+                    de: Politische und administrative Grenzen
                   order: 140
                 planningCadastre:
-                  label: Raumplanung, Grundstückskataster
+                  label:
+                    de: Raumplanung, Grundstückskataster
                   order: 150
                 geoscientificInformation:
-                  label: Geologie, Boden, naturbedingte Risiken
+                  label:
+                    de: Geologie, Boden, naturbedingte Risiken
                   order: 210
                 biota:
-                  label: Wald, Flora, Fauna
+                  label:
+                    de: Wald, Flora, Fauna
                   order: 220
                 inlandWaters:
-                  label: Gewässer
+                  label:
+                    de: Gewässer
                   order: 240
                 climatologyMeteorologyAtmosphere:
-                  label: Atmosphäre, Luft, Klima
+                  label:
+                    de: Atmosphäre, Luft, Klima
                   order: 250
                 environment:
-                  label: Umwelt-, Naturschutz
+                  label:
+                    de: Umwelt-, Naturschutz
                   order: 260
                 society:
-                  label: Bevölkerung, Gesellschaft, Kultur
+                  label:
+                    de: Bevölkerung, Gesellschaft, Kultur
                   order: 310
                 health:
-                  label: Gesundheit
+                  label:
+                    de: Gesundheit
                   order: 320
                 structure:
-                  label: Gebäude, Anlagen
+                  label:
+                    de: Gebäude, Anlagen
                   order: 330
                 transportation:
-                  label: Verkehr
+                  label:
+                    de: Verkehr
                   order: 340
                 utilitiesCommunication:
-                  label: Ver-, Entsorgung, Kommunikation
+                  label:
+                    de: Ver-, Entsorgung, Kommunikation
                   order: 350
                 intelligenceMilitary:
-                  label: Militär, Sicherheit
+                  label:
+                    de: Militär, Sicherheit
                   order: 360
                 farming:
-                  label: Landwirtschaft
+                  label:
+                    de: Landwirtschaft
                   order: 370
                 economy:
-                  label: Wirtschaftliche Aktivitäten
+                  label:
+                    de: Wirtschaftliche Aktivitäten
                   order: 380
             geoExtent:
-              label: Ausdehnung Beschreibung
-              title: Beschreibung der räumlichen Ausdehnung der Daten
+              label:
+                de: Ausdehnung Beschreibung
+              title:
+                de: Beschreibung der räumlichen Ausdehnung der Daten
               group: GEO
-              order: 30
+              layout:
+                position: 30
               literals:
                 "001":
-                  label: Kanton Basel-Stadt
+                  label:
+                    de: Kanton Basel-Stadt
                 "002":
-                  label: Stadt Basel
+                  label:
+                    de: Stadt Basel
                 "003":
-                  label: Gemeinde Riehen
+                  label:
+                    de: Gemeinde Riehen
                 "004":
-                  label: Gemeinde Bettingen
+                  label:
+                    de: Gemeinde Bettingen
                 "005":
-                  label: Perimeter Offizieller Stadtplan
+                  label:
+                    de: Perimeter Offizieller Stadtplan
                 "006":
-                  label: Grossraum Basel
+                  label:
+                    de: Grossraum Basel
             geoBasicDataId:
-              label: Geobasisdaten ID
-              title: ID der Geobasisdaten im Geobasisdatenkatalog
+              label:
+                de: Geobasisdaten ID
+              title:
+                de: ID der Geobasisdaten im Geobasisdatenkatalog
               baseType: ID
               group: GEO
-              order: 50
+              layout:
+                position: 50
             productLayername:
-              label: Technischer Name Layer/Tabelle
-              title: Technischer Name des spezifischen Layers im Datenprodukt (nur falls mehrere Layer in einem Produkt vorhanden sind)
+              label:
+                de: Technischer Name Layer/Tabelle
+              title:
+                de: Technischer Name des spezifischen Layers im Datenprodukt (nur falls mehrere Layer in einem Produkt vorhanden sind)
               baseType: STRING
               group: GEO
 
 ## Geo-Datenpaket ##
         GEOPaket:
-          label: Geo-Datensatz-Paket
+          label:
+            de: Geo-Datensatz-Paket
           icon: layer-group
           order: 30
 
           customProperties:
           #GROUP WEITERE GEO INFOS
             geoCategory:
-              label: Geokategorie
-              title: Hauptthema des Datenbestandes nach Geokategorien (eCH-166)
+              label:
+                de: Geokategorie
+              title:
+                de: Hauptthema des Datenbestandes nach Geokategorien (eCH-166)
               group: GEO
-              order: 10
+              layout:
+                position: 10
               cardinality: ONE
               literals:
                 imageryBaseMapsEarthCover:
-                  label: Basiskarten, Bodenbedeckung, Bilddaten
+                  label:
+                    de: Basiskarten, Bodenbedeckung, Bilddaten
                   order: 110
                 location:
-                  label: Ortsangaben, Referenzsysteme
+                  label:
+                    de: Ortsangaben, Referenzsysteme
                   order: 120
                 elevation:
-                  label: Höhen
+                  label:
+                    de: Höhen
                   order: 130
                 boundaries:
-                  label: Politische und administrative Grenzen
+                  label:
+                    de: Politische und administrative Grenzen
                   order: 140
                 planningCadastre:
-                  label: Raumplanung, Grundstückskataster
+                  label:
+                    de: Raumplanung, Grundstückskataster
                   order: 150
                 geoscientificInformation:
-                  label: Geologie, Boden, naturbedingte Risiken
+                  label:
+                    de: Geologie, Boden, naturbedingte Risiken
                   order: 210
                 biota:
-                  label: Wald, Flora, Fauna
+                  label:
+                    de: Wald, Flora, Fauna
                   order: 220
                 inlandWaters:
-                  label: Gewässer
+                  label:
+                    de: Gewässer
                   order: 240
                 climatologyMeteorologyAtmosphere:
-                  label: Atmosphäre, Luft, Klima
+                  label:
+                    de: Atmosphäre, Luft, Klima
                   order: 250
                 environment:
-                  label: Umwelt-, Naturschutz
+                  label:
+                    de: Umwelt-, Naturschutz
                   order: 260
                 society:
-                  label: Bevölkerung, Gesellschaft, Kultur
+                  label:
+                    de: Bevölkerung, Gesellschaft, Kultur
                   order: 310
                 health:
-                  label: Gesundheit
+                  label:
+                    de: Gesundheit
                   order: 320
                 structure:
-                  label: Gebäude, Anlagen
+                  label:
+                    de: Gebäude, Anlagen
                   order: 330
                 transportation:
-                  label: Verkehr
+                  label:
+                    de: Verkehr
                   order: 340
                 utilitiesCommunication:
-                  label: Ver-, Entsorgung, Kommunikation
+                  label:
+                    de: Ver-, Entsorgung, Kommunikation
                   order: 350
                 intelligenceMilitary:
-                  label: Militär, Sicherheit
+                  label:
+                    de: Militär, Sicherheit
                   order: 360
                 farming:
-                  label: Landwirtschaft
+                  label:
+                    de: Landwirtschaft
                   order: 370
                 economy:
-                  label: Wirtschaftliche Aktivitäten
+                  label:
+                    de: Wirtschaftliche Aktivitäten
                   order: 380
             geoExtent:
-              label: Ausdehnung Beschreibung
-              title: Beschreibung der räumlichen Ausdehnung der Daten
+              label:
+                de: Ausdehnung Beschreibung
+              title:
+                de: Beschreibung der räumlichen Ausdehnung der Daten
               group: GEO
-              order: 30
+              layout:
+                position: 30
               literals:
                 "001":
-                  label: Kanton Basel-Stadt
+                  label:
+                    de: Kanton Basel-Stadt
                 "002":
-                  label: Stadt Basel
+                  label:
+                    de: Stadt Basel
                 "003":
-                  label: Gemeinde Riehen
+                  label:
+                    de: Gemeinde Riehen
                 "004":
-                  label: Gemeinde Bettingen
+                  label:
+                    de: Gemeinde Bettingen
                 "005":
-                  label: Perimeter Offizieller Stadtplan
+                  label:
+                    de: Perimeter Offizieller Stadtplan
                 "006":
-                  label: Grossraum Basel
+                  label:
+                    de: Grossraum Basel
             geoBasicDataId:
-              label: Geobasisdaten ID
-              title: ID der Geobasisdaten im Geobasisdatenkatalog
+              label:
+                de: Geobasisdaten ID
+              title:
+                de: ID der Geobasisdaten im Geobasisdatenkatalog
               baseType: ID
               group: GEO
-              order: 50
+              layout:
+                position: 50
             productLayername:
-              label: Technischer Dateiname
-              title: Dateiname des Datenprodukts
+              label:
+                de: Technischer Dateiname
+              title:
+                de: Dateiname des Datenprodukts
               baseType: STRING
               group: GEO
 
 ## OGD ##
         OGD:
-          label: OGD-Datensatz
+          label:
+            de: OGD-Datensatz
           icon: globe
           order: 40
 
           customProperties:
             topics:
-              label: Themen
-              title: Zuordnung des Datensatzes zu einer oder mehreren übergeordneten Kategorien. Ein Datensatz kann mehreren Themen zugeordnet werden.
+              label:
+                de: Themen
+              title:
+                de: Zuordnung des Datensatzes zu einer oder mehreren übergeordneten Kategorien. Ein Datensatz kann mehreren Themen zugeordnet werden.
               group: OGD
-              order: 10
+              layout:
+                position: 10
               cardinality: MANY
               literals:
                 "001":
-                  label: Bevölkerung
+                  label:
+                    de: Bevölkerung
                 "002":
-                  label: Gesetzgebung
+                  label:
+                    de: Gesetzgebung
                 "003":
-                  label: Geographie
+                  label:
+                    de: Geographie
                 "004":
-                  label: Gesundheit
+                  label:
+                    de: Gesundheit
                 "005":
-                  label: Kultur, Medien, Informationsgesellschaft, Sport
+                  label:
+                    de: Kultur, Medien, Informationsgesellschaft, Sport
                 "006":
-                  label: Bildung, Wissenschaft
+                  label:
+                    de: Bildung, Wissenschaft
                 "007":
-                  label: Raum und Umwelt
+                  label:
+                    de: Raum und Umwelt
                 "008":
-                  label: Mobilität und Verkehr
+                  label:
+                    de: Mobilität und Verkehr
                 "009":
-                  label: Arbeit, Erwerb
+                  label:
+                    de: Arbeit, Erwerb
                 "010":
-                  label: Volkswirtschaft
+                  label:
+                    de: Volkswirtschaft
                 "011":
-                  label: Verwaltung
+                  label:
+                    de: Verwaltung
                 "012":
-                  label: Kriminalität, Strafrecht
+                  label:
+                    de: Kriminalität, Strafrecht
                 "013":
-                  label: Bau- und Wohnungswesen
+                  label:
+                    de: Bau- und Wohnungswesen
                 "014":
-                  label: Energie
+                  label:
+                    de: Energie
                 "015":
-                  label: Soziale Sicherheit
+                  label:
+                    de: Soziale Sicherheit
                 "016":
-                  label: Finanzen
+                  label:
+                    de: Finanzen
                 "017":
-                  label: Handel
+                  label:
+                    de: Handel
                 "018":
-                  label: Industrie, Dienstleistungen
+                  label:
+                    de: Industrie, Dienstleistungen
                 "019":
-                  label: Land- und Forstwirtschaft
+                  label:
+                    de: Land- und Forstwirtschaft
                 "020":
-                  label: Öffentliche Ordnung und Sicherheit
+                  label:
+                    de: Öffentliche Ordnung und Sicherheit
                 "021":
-                  label: Politik
+                  label:
+                    de: Politik
                 "022":
-                  label: Preise
+                  label:
+                    de: Preise
                 "023":
-                  label: Statistische Grundlagen
+                  label:
+                    de: Statistische Grundlagen
                 "024":
-                  label: Tourismus
+                  label:
+                    de: Tourismus
             license:
-              label: Lizenz
-              title: Nennt die konkrete Lizenz, welche die Nutzungsbedingungen für das Datenprodukt regelt.
+              label:
+                de: Lizenz
+              title:
+                de: Nennt die konkrete Lizenz, welche die Nutzungsbedingungen für das Datenprodukt regelt.
               group: OGD
-              order: 30
+              layout:
+                position: 30
               literals:
                 https://creativecommons.org/publicdomain/zero/1.0/:
-                  label: CC0 1.0
+                  label:
+                    de: CC0 1.0
                   order: 1
                 https://creativecommons.org/licenses/by/3.0/ch/:
-                  label: CC BY 3.0 CH
+                  label:
+                    de: CC BY 3.0 CH
                   order: 2
                 https://creativecommons.org/licenses/by/4.0/:
-                  label: CC BY 4.0
+                  label:
+                    de: CC BY 4.0
                   order: 3
                 https://creativecommons.org/licenses/by-nc-sa/4.0/:
-                  label: CC BY-NC-SA 4.0
+                  label:
+                    de: CC BY-NC-SA 4.0
                   order: 4
                 https://data-bs.ch/stata/dataspot/permalinks/20210113_OSM-Vektordaten.pdf:
-                  label: CC BY 3.0 CH + OpenStreetMap
+                  label:
+                    de: CC BY 3.0 CH + OpenStreetMap
                   order: 5
                 https://data-bs.ch/stata/dataspot/permalinks/20240822-osm-vektordaten.pdf:
-                  label: CC BY 4.0 + OpenStreetMap
+                  label:
+                    de: CC BY 4.0 + OpenStreetMap
                   order: 6
                 https://www.bs.ch/bvd/grundbuch-und-vermessungsamt/geo/anwendungen/agb:
-                  label: Nutzungsbedingungen für Geodaten des Kantons Basel-Stadt
+                  label:
+                    de: Nutzungsbedingungen für Geodaten des Kantons Basel-Stadt
                   order: 7
                 https://opendata.swiss/de/terms-of-use/:
-                  label: Freie Nutzung. Quellenangabe ist Pflicht. Kommerzielle Nutzung nur mit Bewilligung des Datenlieferanten zulässig.
+                  label:
+                    de: Freie Nutzung. Quellenangabe ist Pflicht. Kommerzielle Nutzung nur mit Bewilligung des Datenlieferanten zulässig.
                   order: 8
                 https://www.gnu.org/licenses/gpl-3.0:
-                  label: GNU General Public License 3
+                  label:
+                    de: GNU General Public License 3
                   order: 9
             permissions:
-              label: Rechte
-              title: Nutzungsrechte, die der zugehörigen Lizenz zugrunde liegen und bei der Verwendung des Datensatzes berücksichtigt werden müssen.
+              label:
+                de: Rechte
+              title:
+                de: Nutzungsrechte, die der zugehörigen Lizenz zugrunde liegen und bei der Verwendung des Datensatzes berücksichtigt werden müssen.
               group: OGD
-              order: 40
+              layout:
+                position: 40
               literals:
                 N/A:
-                  label: N/A
+                  label:
+                    de: N/A
                   order: 0
                 NonCommercialAllowed-CommercialAllowed-ReferenceNotRequired:
-                  label: NonCommercialAllowed-CommercialAllowed-ReferenceNotRequired
+                  label:
+                    de: NonCommercialAllowed-CommercialAllowed-ReferenceNotRequired
                   order: 1
                 NonCommercialAllowed-CommercialAllowed-ReferenceRequired:
-                  label: NonCommercialAllowed-CommercialAllowed-ReferenceRequired
+                  label:
+                    de: NonCommercialAllowed-CommercialAllowed-ReferenceRequired
                   order: 2
                 NonCommercialAllowed-CommercialWithPermission-ReferenceNotRequired:
-                  label: NonCommercialAllowed-CommercialWithPermission-ReferenceNotRequired
+                  label:
+                    de: NonCommercialAllowed-CommercialWithPermission-ReferenceNotRequired
                   order: 3
                 NonCommercialAllowed-CommercialWithPermission-ReferenceRequired:
-                  label: NonCommercialAllowed-CommercialWithPermission-ReferenceRequired
+                  label:
+                    de: NonCommercialAllowed-CommercialWithPermission-ReferenceRequired
                   order: 4
                 NonCommercialAllowed-CommercialNotAllowed-ReferenceNotRequired:
-                  label: NonCommercialAllowed-CommercialNotAllowed-ReferenceNotRequired
+                  label:
+                    de: NonCommercialAllowed-CommercialNotAllowed-ReferenceNotRequired
                   order: 5
                 NonCommercialAllowed-CommercialNotAllowed-ReferenceRequired:
-                  label: NonCommercialAllowed-CommercialNotAllowed-ReferenceRequired
+                  label:
+                    de: NonCommercialAllowed-CommercialNotAllowed-ReferenceRequired
                   order: 6
                 NonCommercialNotAllowed-CommercialNotAllowed-ReferenceNotRequired:
-                  label: NonCommercialNotAllowed-CommercialNotAllowed-ReferenceNotRequired
+                  label:
+                    de: NonCommercialNotAllowed-CommercialNotAllowed-ReferenceNotRequired
                   order: 7
                 NonCommercialNotAllowed-CommercialNotAllowed-ReferenceRequired:
-                  label: NonCommercialNotAllowed-CommercialNotAllowed-ReferenceRequired
+                  label:
+                    de: NonCommercialNotAllowed-CommercialNotAllowed-ReferenceRequired
                   order: 8
                 NonCommercialNotAllowed-CommercialAllowed-ReferenceNotRequired:
-                  label: NonCommercialNotAllowed-CommercialAllowed-ReferenceNotRequired
+                  label:
+                    de: NonCommercialNotAllowed-CommercialAllowed-ReferenceNotRequired
                   order: 9
                 NonCommercialNotAllowed-CommercialAllowed-ReferenceRequired:
-                  label: NonCommercialNotAllowed-CommercialAllowed-ReferenceRequired
+                  label:
+                    de: NonCommercialNotAllowed-CommercialAllowed-ReferenceRequired
                   order: 10
                 NonCommercialNotAllowed-CommercialWithPermission-ReferenceNotRequired:
-                  label: NonCommercialNotAllowed-CommercialWithPermission-ReferenceNotRequired
+                  label:
+                    de: NonCommercialNotAllowed-CommercialWithPermission-ReferenceNotRequired
                   order: 11
                 NonCommercialNotAllowed-CommercialWithPermission-ReferenceRequired:
-                  label: NonCommercialNotAllowed-CommercialWithPermission-ReferenceRequired
+                  label:
+                    de: NonCommercialNotAllowed-CommercialWithPermission-ReferenceRequired
                   order: 12
             publisher:
-              label: Herausgeber
-              title: Der Herausgeber ist die Dienststelle oder Abteilung, die das Recht hat, einen Datensatz zu veröffentlichen.
+              label:
+                de: Herausgeber
+              title:
+                de: Der Herausgeber ist die Dienststelle oder Abteilung, die das Recht hat, einen Datensatz zu veröffentlichen.
               baseType: STRING
               group: OGD
-              order: 45
+              layout:
+                position: 45
             publishingOrganization:
-              label: Publizierende Organisation
-              title: Die publizierende Organisation ist das Departement, dem die Dienststelle oder Abteilung angehört.
+              label:
+                de: Publizierende Organisation
+              title:
+                de: Die publizierende Organisation ist das Departement, dem die Dienststelle oder Abteilung angehört.
               baseType: STRING
               group: OGD
-              order: 48
+              layout:
+                position: 48
             reference:
-              label: Referenz
-              title: Verwandten Ressourcen, wie Publikationen, die auf den Datensatz verweisen.
+              label:
+                de: Referenz
+              title:
+                de: Verwandten Ressourcen, wie Publikationen, die auf den Datensatz verweisen.
               baseType: STRING
               group: OGD
-              order: 50
+              layout:
+                position: 50
             attributions:
-              label: Zuschreibungen
-              title: Verweis auf die Organisation, die die Verantwortung für die Daten trägt.
+              label:
+                de: Zuschreibungen
+              title:
+                de: Verweis auf die Organisation, die die Verantwortung für die Daten trägt.
               baseType: STRING
               group: OGD
-              order: 60
+              layout:
+                position: 60
             odsDataportalLink:
-              label: Datenportal-Link
-              title: Link des OGD-Datensatzes im kantonalen Datenportal
+              label:
+                de: Datenportal-Link
+              title:
+                de: Link des OGD-Datensatzes im kantonalen Datenportal
               baseType: STRING
               group: OGD
-              order: 70
+              layout:
+                position: 70
               readOnly: true
             odsDataportalId:
-              label: Datenportal-Identifikation
-              title: Identifikationsnummer des OGD-Datensatzes im kantonalen Datenportal
+              label:
+                de: Datenportal-Identifikation
+              title:
+                de: Identifikationsnummer des OGD-Datensatzes im kantonalen Datenportal
               baseType: STRING
               group: OGD
-              order: 80
+              layout:
+                position: 80
               readOnly: true
             odsDataportalTags:
-              label: Datenportal-Tags
-              title: Tags, die einem Datensatz im OGD-Datenportal zugeordnet sind.
+              label:
+                de: Datenportal-Tags
+              title:
+                de: Tags, die einem Datensatz im OGD-Datenportal zugeordnet sind.
               baseType: STRING
               group: OGD
-              order: 90
+              layout:
+                position: 90
               cardinality: MANY
           customFunctions:
             openInDatenportal:
-              label: Datensatz im Datenportal anschauen
-              title: "Diesen Datensatz im Datenportal (https://data.bs.ch) anschauen"
+              label:
+                de: Datensatz im Datenportal anschauen
+              title:
+                de: "Diesen Datensatz im Datenportal (https://data.bs.ch) anschauen"
               icon: cart-shopping
               favorite: true
               href: https://data.bs.ch/explore/assets/${this.odsDataportalId}/export/
 
         API:
-          label: Programmierschnittstelle (API)
-          title: Programmierschnittstelle (application programming interface)
+          label:
+            de: Programmierschnittstelle (API)
+          title:
+            de: Programmierschnittstelle (application programming interface)
           icon: link # brackets-curly, gear, gear-api (FontAwesome 7.2)
           order: 50
           customProperties:
             i14y_api_endpointURL:
-              label: URL des Endpunktes
-              labelEn: URL of the endpoint
-              title: "Internetadresse des primären Endpunktes der API. Beispiel: https://.../api/1.0/"
-              order: 10
-              width: 1
+              label:
+                de: URL des Endpunktes
+                en: URL of the endpoint
+              title:
+                de: "Internetadresse des primären Endpunktes der API. Beispiel: https://.../api/1.0/"
+              layout:
+                width: 6
+                position: 10
               mandatory: true
               baseType: STRING
             i14y_api_endpointDescription:
-              label: Dokumentation des Endpunktes
-              labelEn: Documentation of the endpoint
-              title: Internetadresse der Dokumentationen des primären Endpunktes.
-              order: 12
-              width: 1
+              label:
+                de: Dokumentation des Endpunktes
+                en: Documentation of the endpoint
+              title:
+                de: Internetadresse der Dokumentationen des primären Endpunktes.
+              layout:
+                width: 6
+                position: 12
               baseType: STRING
             mcp_server_url:
-              label: URL des MCP-Servers
-              title: Internetadresse des MCP-Server
+              label:
+                de: URL des MCP-Servers
+              title:
+                de: Internetadresse des MCP-Server
               baseType: STRING
-              order: 14
+              layout:
+                position: 14
             i14y_api_landingPage:
-              label: Landing page (API)
-              labelEn: Landing page
-              title: Link zu jener Webseite, auf welcher die API detailliert beschrieben wird.
-              order: 20
-              width: 2
+              label:
+                de: Landing page (API)
+                en: Landing page
+              title:
+                de: Link zu jener Webseite, auf welcher die API detailliert beschrieben wird.
+              layout:
+                width: 12
+                position: 20
             i14y_api_accessRights:
-              label: Zugriffsrechte (API)
-              labelEn: Access rights
-              order: 30
-              width: 1
+              label:
+                de: Zugriffsrechte (API)
+                en: Access rights
+              layout:
+                width: 6
+                position: 30
               mandatory: true
               literals:
                 http://publications.europa.eu/resource/authority/access-right/PUBLIC:
-                  label: Öffentlich
-                  labelEn: Public
+                  label:
+                    de: Öffentlich
+                    en: Public
                   order: 1
                   title:
                     de: "Öffentlich zugänglich für alle. Nutzungshinweis: Zulässige Hürden umfassen eine Registrierung und die Anforderung von API-Schlüsseln, sofern jede Person eine solche Registrierung und/oder solche API-Schlüssel beantragen kann."
                     en: "Publicly accessible by everyone. Usage note: Permissible obstacles include registration and request for API keys, as long as anyone can request such registration and/or API keys."
                 http://publications.europa.eu/resource/authority/access-right/RESTRICTED:
-                  label: Eingeschränkt
-                  labelEn: Restricted
+                  label:
+                    de: Eingeschränkt
+                    en: Restricted
                   order: 2
                   title:
                     de: "Nur unter bestimmten Bedingungen verfügbar. Nutzungshinweis: Diese Kategorie kann Ressourcen umfassen, die eine Zahlung erfordern, Ressourcen, die unter Geheimhaltungsvereinbarungen geteilt werden, sowie Ressourcen, bei denen der Herausgeber oder Eigentümer noch nicht entschieden hat, ob sie öffentlich freigegeben werden können."
                     en: "Only available under certain conditions. Usage note: This category may include resources that require payment, resources shared under non-disclosure agreements, resources for which the publisher or owner has not yet decided if they can be publicly released."
                 http://publications.europa.eu/resource/authority/access-right/NON_PUBLIC:
-                  label: Nicht-öffentlich
-                  labelEn: Non public
+                  label:
+                    de: Nicht-öffentlich
+                    en: Non public
                   order: 3
                   title:
                     de: "Aus Datenschutz-, Sicherheits- oder anderen Gründen nicht öffentlich zugänglich. Nutzungshinweis: Diese Kategorie kann Ressourcen umfassen, die sensible oder personenbezogene Informationen enthalten."
                     en: "Not publicly accessible for privacy, security or other reasons. Usage note: This category may include resources that contain sensitive or personal information."
             lastUpdate:
-              hidden: true
+              layout:
+                hidden: true
             creationDate:
-              hidden: true
+              layout:
+                hidden: true
             publicationDate:
-              hidden: true
+              layout:
+                hidden: true
             personalData:
-              hidden: true
+              layout:
+                hidden: true
             protectionLevel:
-              hidden: true
+              layout:
+                hidden: true
             confidentiality:
-              hidden: true
+              layout:
+                hidden: true
             confidentialityJustificationCategory:
-              hidden: true
+              layout:
+                hidden: true
             confidentialityJustification:
-              hidden: true
+              layout:
+                hidden: true
             usageRestriction:
-              hidden: true
+              layout:
+                hidden: true
             historicized:
-              hidden: true
+              layout:
+                hidden: true
             historicizedSince:
-              hidden: true
+              layout:
+                hidden: true
             historicizationType:
-              hidden: true
+              layout:
+                hidden: true
             retentionPeriod:
-              hidden: true
+              layout:
+                hidden: true
             retentionJustification:
-              hidden: true
+              layout:
+                hidden: true
             archived:
-              hidden: true
+              layout:
+                hidden: true
             archiveDetails:
-              hidden: true
+              layout:
+                hidden: true
             archiveJustification:
-              hidden: true
+              layout:
+                hidden: true
             legalFoundation:
-              hidden: true
+              layout:
+                hidden: true
             i14y_dataset_landingPage:
-              hidden: true
+              layout:
+                hidden: true
             i14y_dataset_version:
-              hidden: true
+              layout:
+                hidden: true
             i14y_dataset_versionNotes:
-              hidden: true
+              layout:
+                hidden: true
 
         STATA:
-          label: Statistisches Amt Produkt
+          label:
+            de: Statistisches Amt Produkt
           icon: square-poll-vertical
           order: 60
 
           customProperties:
             stata_portal_url:
-              label: Statistikportal-URL
+              label:
+                de: Statistikportal-URL
               baseType: STRING
-              order: 45
-              width: 1
+              layout:
+                width: 6
+                position: 45
             stata_search_product:
-              label: Produkt
-              title: Spezifizierung des Produkts. Heisst Suchprodukt in der StatApp
-              order: 20
-              width: 1
+              label:
+                de: Produkt
+              title:
+                de: Spezifizierung des Produkts. Heisst Suchprodukt in der StatApp
+              layout:
+                width: 6
+                position: 20
               baseType: STRING
             stata_theme:
-              label: Thema
-              order: 25
-              width: 1
+              label:
+                de: Thema
+              layout:
+                width: 6
+                position: 25
               baseType: STRING
             stata_next_update:
-              label: Nächste Aktualisierung
+              label:
+                de: Nächste Aktualisierung
               baseType: DATE
-              order: 40
-              width: 1
+              layout:
+                width: 6
+                position: 40
             stata_zeitreihe_start_jahr:
-              label: Start Zeitreihe
-              title: Beginn der Zeitreihe (Jahr)
+              label:
+                de: Start Zeitreihe
+              title:
+                de: Beginn der Zeitreihe (Jahr)
               baseType: INTEGER
-              order: 30
-              width: 1
+              layout:
+                width: 6
+                position: 30
             stata_zeitreihe_ende_jahr:
-              label: Ende Zeitreihe
-              title: Ende der Zeitreihe (Jahr)
+              label:
+                de: Ende Zeitreihe
+              title:
+                de: Ende der Zeitreihe (Jahr)
               baseType: INTEGER
-              order: 35
-              width: 1
+              layout:
+                width: 6
+                position: 35
 
 ## CUSTOM PROPERTIES ##
 
@@ -796,227 +1106,332 @@ Dataset:
         #"2":
           #label: Geo
     actualLabel:
-      label: Tatsächlicher Name
-      title: Der tatsächliche Name ist normalerweise gleich wie der Name. Sie können jedoch verschieden sein, wenn dem Namen eine Klammer hinzugefügt wurde um Namens-Kollisionen unter Datenprodukten zu vermeiden.
-      order: 10
+      label:
+        de: Tatsächlicher Name
+      title:
+        de: Der tatsächliche Name ist normalerweise gleich wie der Name. Sie können jedoch verschieden sein, wenn dem Namen eine Klammer hinzugefügt wurde um Namens-Kollisionen unter Datenprodukten zu vermeiden.
+      layout:
+        position: 10
       baseType: STRING
     lastUpdate:
-      label: Letzte Aktualisierung
-      title: Datum der letzten Aktualisierung oder Änderung des Datenprodukts
-      order: 110
+      label:
+        de: Letzte Aktualisierung
+      title:
+        de: Datum der letzten Aktualisierung oder Änderung des Datenprodukts
+      layout:
+        position: 110
       baseType: DATE
     creationDate:
-      label: Erstellungsdatum
-      title: Datum, an dem das Datenprodukt zum ersten Mal erstellt und gespeichert wurde.
-      order: 120
+      label:
+        de: Erstellungsdatum
+      title:
+        de: Datum, an dem das Datenprodukt zum ersten Mal erstellt und gespeichert wurde.
+      layout:
+        position: 120
       baseType: DATE
     publicationDate:
-      label: Publikationsdatum
-      title: Datum, an dem das Datenprodukt erstmals zugänglich gemacht wurde.
-      order: 125
+      label:
+        de: Publikationsdatum
+      title:
+        de: Datum, an dem das Datenprodukt erstmals zugänglich gemacht wurde.
+      layout:
+        position: 125
       baseType: DATE
     personalData:
-      label: Personendaten
-      title: Das Datenprodukt enthält Personendaten.
-      order: 230
+      label:
+        de: Personendaten
+      title:
+        de: Das Datenprodukt enthält Personendaten.
+      layout:
+        position: 230
       cardinality: MANY
       literals:
         none:
-          label: Keine
-          title: keine Personendaten nach IDG, Art. 3; bzw. keine Personendaten nach DSG, Art. 5 lit. a
+          label:
+            de: Keine
+          title:
+            de: keine Personendaten nach IDG, Art. 3; bzw. keine Personendaten nach DSG, Art. 5 lit. a
           order: 1
         natural_person:
-          label: Personendaten natürlicher Personen
-          title: Personendaten nach IDG, Art. 3; bzw. Personendaten natürlicher Personen nach DSG, Art. 5 lit. a
+          label:
+            de: Personendaten natürlicher Personen
+          title:
+            de: Personendaten nach IDG, Art. 3; bzw. Personendaten natürlicher Personen nach DSG, Art. 5 lit. a
           order: 2
         particularly_protected:
-          label: Besondere Personendaten
-          title: Besondere Personendaten nach IDG, Art. 4; bzw. Besonders schützenswerte Personendaten nach DSG, Art. 5 lit. c
+          label:
+            de: Besondere Personendaten
+          title:
+            de: Besondere Personendaten nach IDG, Art. 4; bzw. Besonders schützenswerte Personendaten nach DSG, Art. 5 lit. c
           order: 3
         legal_person:
-          label: Personendaten juristischer Personen
-          title: Personendaten juristischer Personen
+          label:
+            de: Personendaten juristischer Personen
+          title:
+            de: Personendaten juristischer Personen
           order: 4
     protectionLevel:
-      label: Schutzbedarfsstufen
-      title: Einstufung des Schutzbedarfs des Datenprodukts gemäss Schutzbedarfsanalyse
-      order: 240
+      label:
+        de: Schutzbedarfsstufen
+      title:
+        de: Einstufung des Schutzbedarfs des Datenprodukts gemäss Schutzbedarfsanalyse
+      layout:
+        position: 240
       literals:
         "1":
-          label: Grundschutz (GS)
+          label:
+            de: Grundschutz (GS)
           order: 1
         "2":
-          label: erhöhter Schutzbedarf (ES)
+          label:
+            de: erhöhter Schutzbedarf (ES)
           order: 2
         "3":
-          label: sehr hoher Schutzbedarf (SHS)
+          label:
+            de: sehr hoher Schutzbedarf (SHS)
           order: 3
     confidentiality:
-      label: Vertraulichkeit
-      title: Vertraulichkeitsstufe des Datenprodukts
-      order: 250
+      label:
+        de: Vertraulichkeit
+      title:
+        de: Vertraulichkeitsstufe des Datenprodukts
+      layout:
+        position: 250
       # Leave keys ("1", "2", ...) as they are for now: FGI use them for internal mappings (source: Loris Hubler)
       literals:
         "1":
-          label: Öffentlich
+          label:
+            de: Öffentlich
           order: 1
         "2":
-          label: Intern
+          label:
+            de: Intern
           order: 2
         "3":
-          label: Vertraulich
+          label:
+            de: Vertraulich
           order: 3
         "4":
-          label: Geheim
+          label:
+            de: Geheim
           order: 4
     confidentialityJustificationCategory:
-      label: Begründung für Vertraulichkeit
-      title: Kategorie der Begründung für eingeschränkten Zugang zum Datenprodukt
+      label:
+        de: Begründung für Vertraulichkeit
+      title:
+        de: Kategorie der Begründung für eingeschränkten Zugang zum Datenprodukt
       cardinality: MANY
-      order: 254
+      layout:
+        position: 254
       literals:
         person_data:
-          label: 1. Die Daten enthalten Personendaten.
-          title: Personendaten gemäss §3 Abs. 3 und 4 IDG sind nicht zu veröffentlichen.
+          label:
+            de: 1. Die Daten enthalten Personendaten.
+          title:
+            de: Personendaten gemäss §3 Abs. 3 und 4 IDG sind nicht zu veröffentlichen.
           order: 1
         special_legal_confidentiality:
-          label: 2. Es besteht eine besondere gesetzliche Geheimshaltungspflicht.
+          label:
+            de: 2. Es besteht eine besondere gesetzliche Geheimshaltungspflicht.
           order: 2
         public_safety_impairment:
-          label: 3. Die Sicherheit des Staates oder die öffentliche Sicherheit wird gefährdet.
+          label:
+            de: 3. Die Sicherheit des Staates oder die öffentliche Sicherheit wird gefährdet.
           order: 3
         national_or_international_relations_impairment:
-          label: 4. Die Beziehungen zu einem anderen Kanton, zum Bund oder zum Ausland wird beeinträchtigt.
+          label:
+            de: 4. Die Beziehungen zu einem anderen Kanton, zum Bund oder zum Ausland wird beeinträchtigt.
           order: 4
         opinion_formation_impairment:
-          label: 5. Der freie Meinungs- und Willensbildungsprozess der öffentlichen Organe wird beeinträchtigt.
+          label:
+            de: 5. Der freie Meinungs- und Willensbildungsprozess der öffentlichen Organe wird beeinträchtigt.
           order: 5
         negotiation_impairment:
-          label: 6. Die Position in Verhandlungen wird beeinträchtigt.
+          label:
+            de: 6. Die Position in Verhandlungen wird beeinträchtigt.
           order: 6
         police_activity_impairment:
-          label: 7. Die zielkonforme Durchführung konkreter behördlicher, insbesondere polizeilicher Massnahmen wird beeinträchtigt.
+          label:
+            de: 7. Die zielkonforme Durchführung konkreter behördlicher, insbesondere polizeilicher Massnahmen wird beeinträchtigt.
           order: 7
         privacy_impairment:
-          label: 8. Der Schutz der Privatsphäre wird beeinträchtigt.
+          label:
+            de: 8. Der Schutz der Privatsphäre wird beeinträchtigt.
           order: 8
         business_secret_or_copyright_impairment:
-          label: 9. Berufs-, Fabrikations- oder Geschäftsgeheimnisse werden offenbart oder Urheberrechte werden verletzt.
+          label:
+            de: 9. Berufs-, Fabrikations- oder Geschäftsgeheimnisse werden offenbart oder Urheberrechte werden verletzt.
           order: 9
         third_party_interests_impairment:
-          label: 10. Daten wurden freiwillig von Dritten mitgeteilt und die Geheimhaltung wurde vom öffentlichen Organ zugesichert.
-          title: Daten, die dem öffentlichen Organ von Dritten freiwillig mitgeteilt worden sind und deren Geheimhaltung es zugesichert hat, sind nicht zu veröffentlichen.
+          label:
+            de: 10. Daten wurden freiwillig von Dritten mitgeteilt und die Geheimhaltung wurde vom öffentlichen Organ zugesichert.
+          title:
+            de: Daten, die dem öffentlichen Organ von Dritten freiwillig mitgeteilt worden sind und deren Geheimhaltung es zugesichert hat, sind nicht zu veröffentlichen.
           order: 10
     confidentialityJustification:
-      label: Bemerkungen zur Vertraulichkeit
-      title: Bemerkungen für eingeschränkten Zugang zum Datenprodukt
+      label:
+        de: Bemerkungen zur Vertraulichkeit
+      title:
+        de: Bemerkungen für eingeschränkten Zugang zum Datenprodukt
       baseType: TEXT
-      order: 255
+      layout:
+        position: 255
     usageRestriction:
-      label: Nutzungseinschränkung
-      title: Beschreibung von Einschränkungen, welche für die Nutzung des Datenprodukts besteht (z.B. aufgrund der Qualität des Datenprodukts).
+      label:
+        de: Nutzungseinschränkung
+      title:
+        de: Beschreibung von Einschränkungen, welche für die Nutzung des Datenprodukts besteht (z.B. aufgrund der Qualität des Datenprodukts).
       baseType: TEXT
-      order: 260
+      layout:
+        position: 260
     historicized:
-      label: Historisierung
-      title: Änderungen des Datenprodukts werden über die Zeit hinweg festgehalten. Frühere Versionen des Datenprodukts können wiederhergestellt werden.
+      label:
+        de: Historisierung
+      title:
+        de: Änderungen des Datenprodukts werden über die Zeit hinweg festgehalten. Frühere Versionen des Datenprodukts können wiederhergestellt werden.
       literals:
         yes:
-          label: Ja
+          label:
+            de: Ja
           order: 1
         no:
-          label: Nein
+          label:
+            de: Nein
           order: 2
-      order: 320
+      layout:
+        position: 320
     historicizedSince:
-      label: Historisierung seit wann
-      title: Datum, ab dem eine Änderung des Datenprodukts festgehalten wird. Datum, ab dem es frühere Versionen des Datenprodukts gibt.
+      label:
+        de: Historisierung seit wann
+      title:
+        de: Datum, ab dem eine Änderung des Datenprodukts festgehalten wird. Datum, ab dem es frühere Versionen des Datenprodukts gibt.
       baseType: DATE
-      order: 330
+      layout:
+        position: 330
     historicizationType:
-      label: Art der Historisierung
-      title: Art des Festhaltens einer Änderung des Datenprodukts (Snapshots etc.)
+      label:
+        de: Art der Historisierung
+      title:
+        de: Art des Festhaltens einer Änderung des Datenprodukts (Snapshots etc.)
       baseType: STRING
-      order: 340
+      layout:
+        position: 340
     retentionPeriod:
-      label: Aufbewahrungsfrist (Jahre)
-      title: Entscheid Aufbewahrungsdauer der Historisierung in Jahren (Frist beginnt mit Erstellungsdatum)
+      label:
+        de: Aufbewahrungsfrist (Jahre)
+      title:
+        de: Entscheid Aufbewahrungsdauer der Historisierung in Jahren (Frist beginnt mit Erstellungsdatum)
       baseType: INTEGER
-      order: 350
+      layout:
+        position: 350
     retentionJustification:
-      label: Begründung für Aufbewahrungsfrist
-      title: Begründung und Bemerkung zur Aufbewahrunsgfrist
+      label:
+        de: Begründung für Aufbewahrungsfrist
+      title:
+        de: Begründung und Bemerkung zur Aufbewahrunsgfrist
       baseType: STRING
-      order: 360
+      layout:
+        position: 360
     archived:
-      label: Archivierung
-      title: Wird das Datenprodukt archiviert (z.B. im Staatsarchiv)?
+      label:
+        de: Archivierung
+      title:
+        de: Wird das Datenprodukt archiviert (z.B. im Staatsarchiv)?
       literals:
         yes:
-          label: Ja
+          label:
+            de: Ja
           order: 1
         no:
-          label: Nein
+          label:
+            de: Nein
           order: 2
-      order: 420
+      layout:
+        position: 420
     archiveDetails:
-      label: Bemerkungen zur Archivierung
-      title: Nach welchen Kriterien wird das Datenprodukt archiviert?
+      label:
+        de: Bemerkungen zur Archivierung
+      title:
+        de: Nach welchen Kriterien wird das Datenprodukt archiviert?
       baseType: TEXT
-      order: 430
+      layout:
+        position: 430
     archiveJustification:
-      label: Begründung für Archivierung
-      title: Begründung der Archivwürdigkeit
+      label:
+        de: Begründung für Archivierung
+      title:
+        de: Begründung der Archivwürdigkeit
       baseType: TEXT
-      order: 440
+      layout:
+        position: 440
     legalFoundation:
       # TODO: REMOVE
-      label: Rechtliche Grundlagen
-      title: Rechtlicher Rahmen, der die Veröffentlichung dieses Datenprodukts begründet. Die konkreten Rechtsnormen können via *Herkunft von* referenziert werden.
-      order: 150
+      label:
+        de: Rechtliche Grundlagen
+      title:
+        de: Rechtlicher Rahmen, der die Veröffentlichung dieses Datenprodukts begründet. Die konkreten Rechtsnormen können via *Herkunft von* referenziert werden.
+      layout:
+        position: 150
+        hidden: true
       baseType: TEXT
-      hidden: true
     publish_on_i14y:
-      label: Auf I14Y veröffentlichen
-      title: Dieses Datenprodukt soll auf I14Y veröffentlicht werden.
+      label:
+        de: Auf I14Y veröffentlichen
+      title:
+        de: Dieses Datenprodukt soll auf I14Y veröffentlicht werden.
       group: I14Y
-      order: 1
-      width: 2
+      layout:
+        width: 12
+        position: 1
       defaultValue: no
       literals:
         yes:
-          label: Ja
+          label:
+            de: Ja
         no:
-          label: Nein
+          label:
+            de: Nein
 
     i14y_kontaktstelle_sk_id:
-      label: Kontaktstelle (Staatskalender-ID)
-      title: Staatskalender-ID der Organisationseinheit, die als Kontaktstelle für die I14Y-Veröffentlichung verwendet wird. Wenn gesetzt, wird diese Einheit als Kontaktstelle verwendet. Wenn leer, wird die Kontaktstelle aus der übergeordneten Organisationseinheit in der Sammlungshierarchie abgeleitet.
+      label:
+        de: Kontaktstelle (Staatskalender-ID)
+      title:
+        de: Staatskalender-ID der Organisationseinheit, die als Kontaktstelle für die I14Y-Veröffentlichung verwendet wird. Wenn gesetzt, wird diese Einheit als Kontaktstelle verwendet. Wenn leer, wird die Kontaktstelle aus der übergeordneten Organisationseinheit in der Sammlungshierarchie abgeleitet.
       group: I14Y
-      order: 2
-      width: 1
+      layout:
+        width: 6
+        position: 2
       baseType: INTEGER
 
     i14y_dataset_landingPage:
-      label: Landing page
+      label:
+        de: Landing page
       baseType: STRING
       group: I14Y
-      width: 2
-      title: Tragen Sie hier den Link zu jener Webseite bei Ihrer Organisation ein, auf welcher mehr Informationen zum betreffenden Datenangebot zu finden oder via die die Originaldaten abgerufen werden können.
+      layout:
+        width: 12
+      title:
+        de: Tragen Sie hier den Link zu jener Webseite bei Ihrer Organisation ein, auf welcher mehr Informationen zum betreffenden Datenangebot zu finden oder via die die Originaldaten abgerufen werden können.
     i14y_dataset_version:
-      label: Version
+      label:
+        de: Version
       baseType: STRING
       group: I14Y
-      title: Tragen Sie hier die Versionsnummer Ihres Datensatzes ein. Bei Neueröffnung eines Eintrags wird die Versionsnummer 1.0.0 eingetragen. Bei kleineren Änderungen am Eintrag wird zur Versionsnummer 1.0.1 übergegangen. Bei relevanten inhaltlichen Änderungen wird zur Versionsnummer 1.1.0 genutzt übergegangen usw. Sollte der eingetragene Datensatz von einem neuen Datensatz abgelöst werden, wird die Versionsnummer 2.0.0 verwendet. Bitte beachten Sie, dass beim Erstellen einer neuen Version eines Eintrags die alte Version auf den Status “Abgelöst” gesetzt werden muss. Ansonsten ist es den Nutzerinnen und Nutzern der Plattform unmöglich, auf Anhieb die aktuelle Version des Eintrags zu finden. Dieses Feld ist in DCAT-AP CH 3.0 vorgesehen.
+      title:
+        de: Tragen Sie hier die Versionsnummer Ihres Datensatzes ein. Bei Neueröffnung eines Eintrags wird die Versionsnummer 1.0.0 eingetragen. Bei kleineren Änderungen am Eintrag wird zur Versionsnummer 1.0.1 übergegangen. Bei relevanten inhaltlichen Änderungen wird zur Versionsnummer 1.1.0 genutzt übergegangen usw. Sollte der eingetragene Datensatz von einem neuen Datensatz abgelöst werden, wird die Versionsnummer 2.0.0 verwendet. Bitte beachten Sie, dass beim Erstellen einer neuen Version eines Eintrags die alte Version auf den Status “Abgelöst” gesetzt werden muss. Ansonsten ist es den Nutzerinnen und Nutzern der Plattform unmöglich, auf Anhieb die aktuelle Version des Eintrags zu finden. Dieses Feld ist in DCAT-AP CH 3.0 vorgesehen.
     i14y_dataset_versionNotes:
-      label: Versionshinweise
+      label:
+        de: Versionshinweise
       baseType: STRING
       group: I14Y
-      title: Erfassen Sie hier zusätzliche Informationen zur betreffenden Version. Dieses Feld ist in DCAT-AP CH 3.0 vorgesehen.
+      title:
+        de: Erfassen Sie hier zusätzliche Informationen zur betreffenden Version. Dieses Feld ist in DCAT-AP CH 3.0 vorgesehen.
   customFunctions:
     openInI14y:
-      label: In I14Y öffnen (falls veröffentlicht)
-      title: Dieses Datenprodukt im I14Y-Katalog öffnen, falls es dort veröffentlicht wurde.
+      label:
+        de: In I14Y öffnen (falls veröffentlicht)
+      title:
+        de: Dieses Datenprodukt im I14Y-Katalog öffnen, falls es dort veröffentlicht wurde.
       icon: folder-plus
       href: "https://register.ld.admin.ch/i14y/dataset/${this.id}/"
 
@@ -1024,238 +1439,348 @@ Dataset:
 Composition:
   properties:
     label:
-      label: Bezeichnung
+      label:
+        de: Bezeichnung
     title:
-      label: Technische Bezeichnung
+      label:
+        de: Technische Bezeichnung
     qualifier:
       literals:
         GROUP:
-          label: Gruppierung
-          labelEn: Group
+          label:
+            de: Gruppierung
+            en: Group
         FILTER:
-          label: Filter
-          labelEn: Filter
+          label:
+            de: Filter
+            en: Filter
         IDENTIFIER:
-          label: Identifikator
-          labelEn: Identifier
+          label:
+            de: Identifikator
+            en: Identifier
   customProperties:
     # PLEASE REVIEW BEFORE MERGING
     #kdmDataOwner:
     #  label: Dateneigner im KDM
     #  baseType: STRING
     required:
-      label: Muss/Kann
-      labelEn: Required
-      title: Gibt an, ob das Attribut erforderlich ist.
-      titleEn: Indicates if the attribute is required
-      order: 10
+      label:
+        de: Muss/Kann
+        en: Required
+      title:
+        de: Gibt an, ob das Attribut erforderlich ist.
+        en: Indicates if the attribute is required
+      layout:
+        position: 10
       literals:
         OPTIONAL:
-          label: Kann
-          labelEn: Optional
+          label:
+            de: Kann
+            en: Optional
           order: 0
         MANDATORY:
-          label: Muss
-          labelEn: Mandatory
+          label:
+            de: Muss
+            en: Mandatory
           order: 1
     conformity:
-      label: Konformität
-      title: Gibt an, ob gemäss Gesetzesgrundlagen alle Datengrundlagen vollumfänglich bestehen. Wenn das Merkmal nur für gewisse Fälle obligatorisch ist, kann auch eine unvollständige Erfassung gesetzeskonform sein und wird hier folglich als "Vollständig" markiert.
+      label:
+        de: Konformität
+      title:
+        de: Gibt an, ob gemäss Gesetzesgrundlagen alle Datengrundlagen vollumfänglich bestehen. Wenn das Merkmal nur für gewisse Fälle obligatorisch ist, kann auch eine unvollständige Erfassung gesetzeskonform sein und wird hier folglich als "Vollständig" markiert.
       literals:
         COMPLETE:
-          label: Vollständig
-          title: Daten sind gesetzeskonform erfasst.
+          label:
+            de: Vollständig
+          title:
+            de: Daten sind gesetzeskonform erfasst.
           order: 1
         INCOMPLETE:
-          label: Unvollständig
-          title: Daten sind noch nicht gesetzeskonform erfasst.
+          label:
+            de: Unvollständig
+          title:
+            de: Daten sind noch nicht gesetzeskonform erfasst.
           order: 2
     reliability:
-      label: Verbindlichkeit
-      title: Belastbarkeit der Daten
+      label:
+        de: Verbindlichkeit
+      title:
+        de: Belastbarkeit der Daten
       literals:
         ESTIMATED:
-          label: geschätzt
-          title: Aus Drittquelle, Schätzung oder statistischer Wert
+          label:
+            de: geschätzt
+          title:
+            de: Aus Drittquelle, Schätzung oder statistischer Wert
           order: 1
         REPORTED:
-          label: gemeldet
-          title: Selbstdeklaration / Anmeldung durch Gesuchsteller, Eigentümer usw.
+          label:
+            de: gemeldet
+          title:
+            de: Selbstdeklaration / Anmeldung durch Gesuchsteller, Eigentümer usw.
           order: 2
         VERIFIED:
-          label: überprüft
-          title: Amtlich überprüft oder vermessen
+          label:
+            de: überprüft
+          title:
+            de: Amtlich überprüft oder vermessen
           order: 3
     compositionAccrualPeriodicity:
-      label: Aktualisierungszyklus
-      title: Frequenz der Aktualisierung des Attributs
+      label:
+        de: Aktualisierungszyklus
+      title:
+        de: Frequenz der Aktualisierung des Attributs
       cardinality: ONE
       literals:
         http://publications.europa.eu/resource/authority/frequency/CONT:
-          label: kontinuierlich
-          title: Daten werden ohne Unterbrechung laufend aktualisiert
+          label:
+            de: kontinuierlich
+          title:
+            de: Daten werden ohne Unterbrechung laufend aktualisiert
           order: 1
         http://publications.europa.eu/resource/authority/frequency/UPDATE_CONT:
-          label: ständige Aktualisierung
-          title: Daten werden kontinuierlich nachgeführt, sobald Änderungen verfügbar sind
+          label:
+            de: ständige Aktualisierung
+          title:
+            de: Daten werden kontinuierlich nachgeführt, sobald Änderungen verfügbar sind
           order: 2
         http://publications.europa.eu/resource/authority/frequency/1MIN:
-          label: minütlich
-          title: Daten werden jede Minute aktualisiert
+          label:
+            de: minütlich
+          title:
+            de: Daten werden jede Minute aktualisiert
           order: 3
         http://publications.europa.eu/resource/authority/frequency/5MIN:
-          label: alle fünf Minuten
-          title: Daten werden alle fünf Minuten aktualisiert
+          label:
+            de: alle fünf Minuten
+          title:
+            de: Daten werden alle fünf Minuten aktualisiert
           order: 4
         http://publications.europa.eu/resource/authority/frequency/10MIN:
-          label: alle zehn Minuten
-          title: Daten werden alle zehn Minuten aktualisiert
+          label:
+            de: alle zehn Minuten
+          title:
+            de: Daten werden alle zehn Minuten aktualisiert
           order: 5
         http://publications.europa.eu/resource/authority/frequency/15MIN:
-          label: viertelstündlich
-          title: Daten werden alle 15 Minuten aktualisiert
+          label:
+            de: viertelstündlich
+          title:
+            de: Daten werden alle 15 Minuten aktualisiert
           order: 6
         http://publications.europa.eu/resource/authority/frequency/30MIN:
-          label: halbstündlich
-          title: Daten werden alle 30 Minuten aktualisiert
+          label:
+            de: halbstündlich
+          title:
+            de: Daten werden alle 30 Minuten aktualisiert
           order: 7
         http://publications.europa.eu/resource/authority/frequency/HOURLY:
-          label: stündlich
-          title: Daten werden jede Stunde aktualisiert
+          label:
+            de: stündlich
+          title:
+            de: Daten werden jede Stunde aktualisiert
           order: 8
         http://publications.europa.eu/resource/authority/frequency/BIHOURLY:
-          label: alle zwei Stunden
-          title: Daten werden alle zwei Stunden aktualisiert
+          label:
+            de: alle zwei Stunden
+          title:
+            de: Daten werden alle zwei Stunden aktualisiert
           order: 9
         http://publications.europa.eu/resource/authority/frequency/TRIHOURLY:
-          label: alle drei Stunden
-          title: Daten werden alle drei Stunden aktualisiert
+          label:
+            de: alle drei Stunden
+          title:
+            de: Daten werden alle drei Stunden aktualisiert
           order: 10
         http://publications.europa.eu/resource/authority/frequency/12HRS:
-          label: alle zwölf Stunden
-          title: Daten werden zweimal täglich (alle 12 Stunden) aktualisiert
+          label:
+            de: alle zwölf Stunden
+          title:
+            de: Daten werden zweimal täglich (alle 12 Stunden) aktualisiert
           order: 11
         http://publications.europa.eu/resource/authority/frequency/DAILY:
-          label: täglich
-          title: Daten werden einmal pro Tag aktualisiert
+          label:
+            de: täglich
+          title:
+            de: Daten werden einmal pro Tag aktualisiert
           order: 12
         http://publications.europa.eu/resource/authority/frequency/DAILY_2:
-          label: zweimal täglich
-          title: Daten werden zweimal pro Tag aktualisiert
+          label:
+            de: zweimal täglich
+          title:
+            de: Daten werden zweimal pro Tag aktualisiert
           order: 13
         http://publications.europa.eu/resource/authority/frequency/WEEKLY:
-          label: wöchentlich
-          title: Daten werden einmal pro Woche aktualisiert
+          label:
+            de: wöchentlich
+          title:
+            de: Daten werden einmal pro Woche aktualisiert
           order: 14
         http://publications.europa.eu/resource/authority/frequency/WEEKLY_2:
-          label: zweimal pro Woche
-          title: Daten werden zweimal pro Woche aktualisiert
+          label:
+            de: zweimal pro Woche
+          title:
+            de: Daten werden zweimal pro Woche aktualisiert
           order: 15
         http://publications.europa.eu/resource/authority/frequency/WEEKLY_3:
-          label: dreimal pro Woche
-          title: Daten werden dreimal pro Woche aktualisiert
+          label:
+            de: dreimal pro Woche
+          title:
+            de: Daten werden dreimal pro Woche aktualisiert
           order: 16
         http://publications.europa.eu/resource/authority/frequency/BIWEEKLY:
-          label: zweiwöchentlich
-          title: Daten werden alle zwei Wochen aktualisiert
+          label:
+            de: zweiwöchentlich
+          title:
+            de: Daten werden alle zwei Wochen aktualisiert
           order: 17
         http://publications.europa.eu/resource/authority/frequency/MONTHLY:
-          label: monatlich
-          title: Daten werden einmal pro Monat aktualisiert
+          label:
+            de: monatlich
+          title:
+            de: Daten werden einmal pro Monat aktualisiert
           order: 18
         http://publications.europa.eu/resource/authority/frequency/MONTHLY_2:
-          label: zweimal im Monat
-          title: Daten werden zweimal pro Monat aktualisiert
+          label:
+            de: zweimal im Monat
+          title:
+            de: Daten werden zweimal pro Monat aktualisiert
           order: 19
         http://publications.europa.eu/resource/authority/frequency/MONTHLY_3:
-          label: dreimal im Monat
-          title: Daten werden dreimal pro Monat aktualisiert
+          label:
+            de: dreimal im Monat
+          title:
+            de: Daten werden dreimal pro Monat aktualisiert
           order: 20
         http://publications.europa.eu/resource/authority/frequency/BIMONTHLY:
-          label: zweimonatlich
-          title: Daten werden alle zwei Monate aktualisiert
+          label:
+            de: zweimonatlich
+          title:
+            de: Daten werden alle zwei Monate aktualisiert
           order: 21
         http://publications.europa.eu/resource/authority/frequency/QUARTERLY:
-          label: vierteljährlich
-          title: Daten werden alle drei Monate (quartalsweise) aktualisiert
+          label:
+            de: vierteljährlich
+          title:
+            de: Daten werden alle drei Monate (quartalsweise) aktualisiert
           order: 22
         http://publications.europa.eu/resource/authority/frequency/ANNUAL_2:
-          label: halbjährlich
-          title: Daten werden zweimal pro Jahr aktualisiert
+          label:
+            de: halbjährlich
+          title:
+            de: Daten werden zweimal pro Jahr aktualisiert
           order: 23
         http://publications.europa.eu/resource/authority/frequency/ANNUAL_3:
-          label: dreimal im Jahr
-          title: Daten werden dreimal pro Jahr aktualisiert
+          label:
+            de: dreimal im Jahr
+          title:
+            de: Daten werden dreimal pro Jahr aktualisiert
           order: 24
         http://publications.europa.eu/resource/authority/frequency/ANNUAL:
-          label: jährlich
-          title: Daten werden einmal pro Jahr aktualisiert
+          label:
+            de: jährlich
+          title:
+            de: Daten werden einmal pro Jahr aktualisiert
           order: 25
         http://publications.europa.eu/resource/authority/frequency/BIENNIAL:
-          label: zweijährlich
-          title: Daten werden alle zwei Jahre aktualisiert
+          label:
+            de: zweijährlich
+          title:
+            de: Daten werden alle zwei Jahre aktualisiert
           order: 26
         http://publications.europa.eu/resource/authority/frequency/TRIENNIAL:
-          label: dreijährlich
-          title: Daten werden alle drei Jahre aktualisiert
+          label:
+            de: dreijährlich
+          title:
+            de: Daten werden alle drei Jahre aktualisiert
           order: 27
         http://publications.europa.eu/resource/authority/frequency/QUADRENNIAL:
-          label: vierjährlich
-          title: Daten werden alle vier Jahre aktualisiert
+          label:
+            de: vierjährlich
+          title:
+            de: Daten werden alle vier Jahre aktualisiert
           order: 28
         http://publications.europa.eu/resource/authority/frequency/QUINQUENNIAL:
-          label: fünfjährlich
-          title: Daten werden alle fünf Jahre aktualisiert
+          label:
+            de: fünfjährlich
+          title:
+            de: Daten werden alle fünf Jahre aktualisiert
           order: 29
         http://publications.europa.eu/resource/authority/frequency/DECENNIAL:
-          label: alle zehn Jahre
-          title: Daten werden alle zehn Jahre aktualisiert
+          label:
+            de: alle zehn Jahre
+          title:
+            de: Daten werden alle zehn Jahre aktualisiert
           order: 30
         http://publications.europa.eu/resource/authority/frequency/BIDECENNIAL:
-          label: alle zwanzig Jahre
-          title: Daten werden alle zwanzig Jahre aktualisiert
+          label:
+            de: alle zwanzig Jahre
+          title:
+            de: Daten werden alle zwanzig Jahre aktualisiert
           order: 31
         http://publications.europa.eu/resource/authority/frequency/TRIDECENNIAL:
-          label: alle dreissig Jahre
-          title: Daten werden alle dreissig Jahre aktualisiert
+          label:
+            de: alle dreissig Jahre
+          title:
+            de: Daten werden alle dreissig Jahre aktualisiert
           order: 32
         http://publications.europa.eu/resource/authority/frequency/AS_NEEDED:
-          label: im Bedarfsfall
-          title: Daten werden bei Bedarf aktualisiert, wenn sie benötigt werden
+          label:
+            de: im Bedarfsfall
+          title:
+            de: Daten werden bei Bedarf aktualisiert, wenn sie benötigt werden
           order: 33
         http://publications.europa.eu/resource/authority/frequency/IRREG:
-          label: unregelmässig
-          title: Daten werden in unregelmässigen Abständen aktualisiert
+          label:
+            de: unregelmässig
+          title:
+            de: Daten werden in unregelmässigen Abständen aktualisiert
           order: 34
         http://publications.europa.eu/resource/authority/frequency/OP_DATPRO:
-          label: Vorläufige Daten
-          title: Vorläufige Daten, die später durch definitive Daten ersetzt werden
+          label:
+            de: Vorläufige Daten
+          title:
+            de: Vorläufige Daten, die später durch definitive Daten ersetzt werden
           order: 35
         http://publications.europa.eu/resource/authority/frequency/OTHER:
-          label: anderer
-          title: Aktualisierungszyklus entspricht keinem der anderen vordefinierten Werte
+          label:
+            de: anderer
+          title:
+            de: Aktualisierungszyklus entspricht keinem der anderen vordefinierten Werte
           order: 36
         http://publications.europa.eu/resource/authority/frequency/UNKNOWN:
-          label: unbekannt
-          title: Der Aktualisierungszyklus ist nicht bekannt
+          label:
+            de: unbekannt
+          title:
+            de: Der Aktualisierungszyklus ist nicht bekannt
           order: 37
         http://publications.europa.eu/resource/authority/frequency/NOT_PLANNED:
-          label: nicht geplant
-          title: Es ist keine Aktualisierung der Daten geplant
+          label:
+            de: nicht geplant
+          title:
+            de: Es ist keine Aktualisierung der Daten geplant
           order: 38
         http://publications.europa.eu/resource/authority/frequency/NEVER:
-          label: niemals
-          title: Die Daten werden niemals aktualisiert
+          label:
+            de: niemals
+          title:
+            de: Die Daten werden niemals aktualisiert
           order: 39
     actualLabel:
-      label: Tatsächliche Bezeichnung
-      title: Der tatsächliche Bezeichnung ist normalerweise gleich wie die Bezeichnung. Sie können jedoch verschieden sein, wenn der Bezeichnung eine Klammer hinzugefügt wurde um Bezeichnungs-Kollisionen von Bestandteilen innerhalb eines Datenproduktes zu vermeiden.
-      order: 800
+      label:
+        de: Tatsächliche Bezeichnung
+      title:
+        de: Der tatsächliche Bezeichnung ist normalerweise gleich wie die Bezeichnung. Sie können jedoch verschieden sein, wenn der Bezeichnung eine Klammer hinzugefügt wurde um Bezeichnungs-Kollisionen von Bestandteilen innerhalb eines Datenproduktes zu vermeiden.
+      layout:
+        position: 800
       baseType: STRING
     customId:
-      label: ID
-      title: Datenprodukt-spezifische ID, z.B. die ID im Kantonalen Datenmarkt (KDM)
-      order: 850
+      label:
+        de: ID
+      title:
+        de: Datenprodukt-spezifische ID, z.B. die ID im Kantonalen Datenmarkt (KDM)
+      layout:
+        position: 850
       baseType: STRING
 
 ## DISTRIBUTION ##
@@ -1264,42 +1789,62 @@ Distribution:
     format:
       literals:
         csv:
-          label: CSV
+          label:
+            de: CSV
         html:
-          label: HTML
+          label:
+            de: HTML
         json:
-          label: JSON
+          label:
+            de: JSON
         GeoJson:
-          label: GeoJson
+          label:
+            de: GeoJson
         pdf:
-          label: PDF
+          label:
+            de: PDF
         png:
-          label: PNG
+          label:
+            de: PNG
         rdf:
-          label: RDF
+          label:
+            de: RDF
         txt:
-          label: TXT
+          label:
+            de: TXT
         wfs:
-          label: WFS
+          label:
+            de: WFS
         wms:
-          label: WMS
+          label:
+            de: WMS
         wmst:
-          label: WMTS
+          label:
+            de: WMTS
         xls:
-          label: XLS
+          label:
+            de: XLS
         xlsx:
-          label: XLSX
+          label:
+            de: XLSX
         xml:
-          label: XML
+          label:
+            de: XML
         OGCFeatureAPI:
-          label: OGC Feature API
+          label:
+            de: OGC Feature API
         STAC:
-          label: STAC
+          label:
+            de: STAC
         GeoPackage:
-          label: GeoPackage
+          label:
+            de: GeoPackage
         FileGeodatabase:
-          label: FileGeodatabase
+          label:
+            de: FileGeodatabase
         GeoParquet:
-          label: GeoParquet
+          label:
+            de: GeoParquet
         Shapefile:
-          label: Shapefile
+          label:
+            de: Shapefile

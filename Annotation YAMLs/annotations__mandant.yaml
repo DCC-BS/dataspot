@@ -47,7 +47,8 @@ Theme:
 Collection:
   groups:
     COLLECTION_STATE_CALENDAR:
-      label: Staatskalender
+      label:
+        de: Staatskalender
       order: 20
       icon: memo-pad
 
@@ -56,116 +57,158 @@ Collection:
 
 ## STEREOTYP SAMMLUNGSART ##
     stereotype:
-      label: Sammlungstyp
-      title: Sammlungstypen definieren spezifische Sammlungen zur Strukturierung von Metadatenobjekten.
+      label:
+        de: Sammlungstyp
+      title:
+        de: Sammlungstypen definieren spezifische Sammlungen zur Strukturierung von Metadatenobjekten.
       literals:
 
 ## SAMMLUNGSART ORGANISATIONSEINHEIT ##
         organizationalUnit:
-          label: Organisationseinheit
+          label:
+            de: Organisationseinheit
           icon: building
           order: 1
           customProperties:
             stateCalendarLink:
-              label: Link zum Staatskalender
+              label:
+                de: Link zum Staatskalender
               baseType: STRING
-              title: Link zur Quelle im Staatskalender
-              width: 2
+              title:
+                de: Link zur Quelle im Staatskalender
+              layout:
+                width: 12
+                position: 1
               group: COLLECTION_STATE_CALENDAR
-              order: 1
               readOnly: true
             stateCalendarId:
-              label: ID im Staatskalender
+              label:
+                de: ID im Staatskalender
               baseType: INTEGER
-              title: Die interne ID im Staatskalender
-              width: 1
+              title:
+                de: Die interne ID im Staatskalender
+              layout:
+                width: 6
+                position: 2
               group: COLLECTION_STATE_CALENDAR
-              order: 2
               readOnly: true
             stateCalendarParentId:
-              label: Parent ID im Staatskalender
+              label:
+                de: Parent ID im Staatskalender
               baseType: INTEGER
-              title: Die interne ID der übergeordneten Einheit im Staatskalender
-              width: 1
+              title:
+                de: Die interne ID der übergeordneten Einheit im Staatskalender
+              layout:
+                width: 6
+                position: 3
+                hidden: true
               group: COLLECTION_STATE_CALENDAR
-              order: 3
               readOnly: true
-              hidden: true
             dnkCollectionUuid:
-              label: UUID in Datenprodukte
+              label:
+                de: UUID in Datenprodukte
               baseType: STRING
-              title: UUID der entsprechenden Organisationseinheit im Modell Datenprodukte
+              title:
+                de: UUID der entsprechenden Organisationseinheit im Modell Datenprodukte
               readOnly: true
-              hidden: true
+              layout:
+                hidden: true
             fdmCollectionUuid:
-              label: UUID in Fachdaten
+              label:
+                de: UUID in Fachdaten
               baseType: STRING
-              title: UUID der entsprechenden Organisationseinheit im Modell Fachdaten
+              title:
+                de: UUID der entsprechenden Organisationseinheit im Modell Fachdaten
               readOnly: true
-              hidden: true
+              layout:
+                hidden: true
             rdmCollectionUuid:
-              label: UUID in Referenzdaten
+              label:
+                de: UUID in Referenzdaten
               baseType: STRING
-              title: UUID der entsprechenden Organisationseinheit im Modell Referenzdaten
+              title:
+                de: UUID der entsprechenden Organisationseinheit im Modell Referenzdaten
               readOnly: true
-              hidden: true
+              layout:
+                hidden: true
             kvCollectionUuid:
-              label: UUID in Kennzahlen
+              label:
+                de: UUID in Kennzahlen
               baseType: STRING
-              title: UUID der entsprechenden Organisationseinheit im Modell Kennzahlen
+              title:
+                de: UUID der entsprechenden Organisationseinheit im Modell Kennzahlen
               readOnly: true
-              hidden: true
+              layout:
+                hidden: true
             skCollectionUuid:
-              label: UUID in Systeme
+              label:
+                de: UUID in Systeme
               baseType: STRING
-              title: UUID der entsprechenden Organisationseinheit im Modell Systeme
+              title:
+                de: UUID der entsprechenden Organisationseinheit im Modell Systeme
               readOnly: true
-              hidden: true
+              layout:
+                hidden: true
             tdmCollectionUuid:
-              label: UUID in Datenbankobjekte
+              label:
+                de: UUID in Datenbankobjekte
               baseType: STRING
-              title: UUID der entsprechenden Organisationseinheit im Modell Datenbankobjekte
+              title:
+                de: UUID der entsprechenden Organisationseinheit im Modell Datenbankobjekte
               readOnly: true
-              hidden: true
+              layout:
+                hidden: true
   customFunctions:
     openInDnk:
-      label: In Datenprodukte öffnen
-      title: Dieselbe Organisationseinheit im Modell Datenprodukte öffnen
+      label:
+        de: In Datenprodukte öffnen
+      title:
+        de: Dieselbe Organisationseinheit im Modell Datenprodukte öffnen
       icon: box-isometric-tape
       order: 2
       favorite: true
       href: "https://datenkatalog.bs.ch/web/${this.db}/collections/${this.dnkCollectionUuid}"
     openInFdm:
-      label: In Fachdaten öffnen
-      title: Dieselbe Organisationseinheit im Modell Fachdaten öffnen
+      label:
+        de: In Fachdaten öffnen
+      title:
+        de: Dieselbe Organisationseinheit im Modell Fachdaten öffnen
       icon: database
       order: 3
       favorite: true
       href: "https://datenkatalog.bs.ch/web/${this.db}/collections/${this.fdmCollectionUuid}"
     openInRdm:
-      label: In Referenzdaten öffnen
-      title: Dieselbe Organisationseinheit im Modell Referenzdaten öffnen
+      label:
+        de: In Referenzdaten öffnen
+      title:
+        de: Dieselbe Organisationseinheit im Modell Referenzdaten öffnen
       icon: square-list
       order: 4
       favorite: true
       href: "https://datenkatalog.bs.ch/web/${this.db}/collections/${this.rdmCollectionUuid}"
     openInKv:
-      label: In Kennzahlen öffnen
-      title: Dieselbe Organisationseinheit im Modell Kennzahlen öffnen
+      label:
+        de: In Kennzahlen öffnen
+      title:
+        de: Dieselbe Organisationseinheit im Modell Kennzahlen öffnen
       icon: chart-mixed
       order: 8
       favorite: true
       href: "https://datenkatalog.bs.ch/web/${this.db}/collections/${this.kvCollectionUuid}"
     openInTdm:
-      label: In Datenbankobjekte öffnen
-      title: Dieselbe Organisationseinheit im Modell Datenbankobjekte öffnen
+      label:
+        de: In Datenbankobjekte öffnen
+      title:
+        de: Dieselbe Organisationseinheit im Modell Datenbankobjekte öffnen
       icon: solid-database
       order: 11
       favorite: true
       href: "https://datenkatalog.bs.ch/web/${this.db}/collections/${this.tdmCollectionUuid}"
     openInSk:
-      label: In Systeme öffnen
-      title: Dieselbe Organisationseinheit im Modell Systeme öffnen
+      label:
+        de: In Systeme öffnen
+      title:
+        de: Dieselbe Organisationseinheit im Modell Systeme öffnen
       icon: server
       order: 12
       favorite: true
@@ -173,265 +216,299 @@ Collection:
 
 #020 - HERKUNFT VON
 Derivation:
-  ling: s3p3f
   properties:
     qualifier:
       literals:
         DERIVED:
-          label: Abgeleitet von
-          labelEn: Derived from
+          label:
+            de: Abgeleitet von
+            en: Derived from
           order: 10
         BER:
-          label: Berechnungsbasis
-          labelEn: Calculation basis
+          label:
+            de: Berechnungsbasis
+            en: Calculation basis
           order: 20
         FILTER:
-          label: Filter
-          labelEn: Filter
+          label:
+            de: Filter
+            en: Filter
           order: 60
         GOLD:
-          label: Golden Source
-          labelEn: Golden record
+          label:
+            de: Golden Source
+            en: Golden record
           order: 70
         HARVESTER:
-          label: Harvester
-          labelEn: Harvester
+          label:
+            de: Harvester
+            en: Harvester
           order: 80
         LEGAL_BASIS:
-          label: Rechtsgrundlage
-          labelEn: Legal basis
-          title: Konkrete Rechtsnormen, die die Veröffentlichung dieses Datenprodukts erlauben oder vorschreiben.
+          label:
+            de: Rechtsgrundlage
+            en: Legal basis
+          title:
+            de: Konkrete Rechtsnormen, die die Veröffentlichung dieses Datenprodukts erlauben oder vorschreiben.
           order: 180
         SPOT:
-          label: Single Point of Truth
-          labelEn: Single Point of Truth
+          label:
+            de: Single Point of Truth
+            en: Single Point of Truth
           order: 190
         SPEZ:
-          label: Spezifikation für
-          labelEn: Specification for
+          label:
+            de: Spezifikation für
+            en: Specification for
           order: 191
         SUB:
-          label: Subdatensatz von
-          labelEn: Subdataset of
+          label:
+            de: Subdatensatz von
+            en: Subdataset of
           order: 192
         SPEZ2:
-          label: Verwendet in
-          labelEn: Used in
+          label:
+            de: Verwendet in
+            en: Used in
           order: 220
 
 #030 - ASSET, WORKFLOW, TAG
 Asset:
   customFunctions:
     sendFeedbackMail:
-      label: Feedback zum Datenkatalog geben
-      title: Schicke eine E-Mail mit Feedback zum Datenkatalog an das DCC Data Competence Center
+      label:
+        de: Feedback zum Datenkatalog geben
+      title:
+        de: Schicke eine E-Mail mit Feedback zum Datenkatalog an das DCC Data Competence Center
       icon: envelope
       order: 1
       href: 'mailto:dcc@bs.ch?subject=Feedback zum Datenkatalog&body=Guten%20Tag%0D%0AIch%20möchte%20Feedback%20zu%20"${this.label}"%20(https://datenkatalog.bs.ch/web/${this.db}/assets/${this.id}/)%20geben:%0D%0A%0D%0A[Feedback%20einfügen]%0D%0A%0D%0AFreundliche%20Grüsse%0D%0A'
   properties:
     readOnly:
       icon: pen-slash
-      title: Schreibgeschützt. Dieses Asset und alle seinen untergeordneten Assets werden automatisiert angepasst.
+      title:
+        de: Schreibgeschützt. Dieses Asset und alle seinen untergeordneten Assets werden automatisiert angepasst.
     status:
       literals:
 
 ###### Zusatzstatus Workflow ######
 
         REVIEW:
-          label: Review Data Steward Datenraum
+          label:
+            de: Review Data Steward Datenraum
           icon: magnifying-glass
           group: DRAFT
           order: 100
         REVIEWDCC:
-          label: Review Kantonaler Data Steward
+          label:
+            de: Review Kantonaler Data Steward
           icon: magnifying-glass
           group: DRAFT
           order: 120
         FADO:
-          label: Freigabe Data Owner
+          label:
+            de: Freigabe Data Owner
           icon: user-check
           group: DRAFT
           order: 140
         PREPUBLISHED:
-          label: (historisiert) Kantonsintern sichtbar
+          label:
+            de: (historisiert) Kantonsintern sichtbar
           #icon: square-check
           group: PUBLIC
           order: 999160
         TB:
-          label: (historisiert) Technische Datenbereitstellung
+          label:
+            de: (historisiert) Technische Datenbereitstellung
           #icon: screwdriver-wrench
           group: PUBLIC
           order: 999180
         OGDCHECK:
-          label: (historisiert) OGD Prüfung
+          label:
+            de: (historisiert) OGD Prüfung
           #icon: user-group
           group: PUBLIC
           order: 999200
         KORREKTUR:
-          label: (historisiert) Korrektur
+          label:
+            de: (historisiert) Korrektur
           #icon: circle-exclamation
           order: 999220
           group: DRAFT
         MUTATION:
-          label: (historisiert) Mutation unter Beachtung der Abhängigkeiten
+          label:
+            de: (historisiert) Mutation unter Beachtung der Abhängigkeiten
           #icon: circle-exclamation
           order: 999240
           group: DRAFT
         MUTATION_NV:
-          label: (historisiert) Mutation
+          label:
+            de: (historisiert) Mutation
           #icon: circle-exclamation
           order: 999260
           group: DRAFT
         INTERMINATION:
-          label: (historisiert) Antrag auf Löschung
+          label:
+            de: (historisiert) Antrag auf Löschung
           #icon: trash
           order: 999280
           group: PUBLIC
         REVIEW2:
-          label: (historisiert) Lösch-Prüfung Data Steward Datenraum
+          label:
+            de: (historisiert) Lösch-Prüfung Data Steward Datenraum
           #icon: arrows-rotate
           group: PUBLIC
           order: 999300
         REVIEWDCC2:
-          label: (historisiert) Lösch-Prüfung DCC
+          label:
+            de: (historisiert) Lösch-Prüfung DCC
           #icon: arrows-rotate
           group: PUBLIC
           order: 999320
         REVIEW3:
-          label: (historisiert) Finale Abnahme DCC
+          label:
+            de: (historisiert) Finale Abnahme DCC
           #icon: arrows-rotate
           group: PUBLIC
           order: 999340
         FADO2:
-          label: (historisiert) Finale Abnahme DO
+          label:
+            de: (historisiert) Finale Abnahme DO
           #icon: user-check
           group: DRAFT
           order: 999360
         INTERMINATION2:
-          label: (historisiert) Metadaten archiviert
+          label:
+            de: (historisiert) Metadaten archiviert
           #icon: trash
           order: 999380
           group: NOT_PUBLIC
         DELETE:
-          label: (historisiert) Metadaten löschen
+          label:
+            de: (historisiert) Metadaten löschen
           #icon: solid-trash
           order: 999400
           group: NOT_PUBLIC
         DELETE2:
-          label: (historisiert) Metadaten gelöscht
+          label:
+            de: (historisiert) Metadaten gelöscht
           #icon: solid-trash
           order: 999420
           group: NOT_PUBLIC
         REVIEW3DS:
-          label: Freigabe Data Steward
+          label:
+            de: Freigabe Data Steward
           icon: arrows-rotate
           group: DRAFT
           order: 500
         REVIEW4:
-          label: (historisiert) Freigabe Data Owner
+          label:
+            de: (historisiert) Freigabe Data Owner
           #icon: arrows-rotate
           group: DRAFT
           order: 999520
         PUBLISHEDDCC2:
-          label: OGD-Freigabe genehmigt
-          labelEn: Published
+          label:
+            de: OGD-Freigabe genehmigt
           icon: globe
           order: 540
           group: PUBLIC
         DATENPRODAKT:
-          label: Datenprodukt-Aktualisierung
+          label:
+            de: Datenprodukt-Aktualisierung
           icon: arrows-rotate
           order: 560
           group: DRAFT
         DELETEDO:
-          label: Freigabe Data Owner Löschung
-          labelEn: Published
+          label:
+            de: Freigabe Data Owner Löschung
           icon: solid-trash
           order: 580
           group: PUBLIC
         DELETENEW:
-          label: Löschung Kantonaler Data Steward
-          labelEn: Published
+          label:
+            de: Löschung Kantonaler Data Steward
           icon: solid-trash
           order: 600
           group: PUBLIC
         ARCHIVEDO:
-          label: Freigabe Data Owner Archivierung
-          labelEn: Published
+          label:
+            de: Freigabe Data Owner Archivierung
           icon: inbox
           order: 620
           group: PUBLIC
         ARCHIVEDSDT:
-          label: (historisiert) Abnahme Data Steward Datenraum Archivierung
-          labelEn: Published
+          label:
+            de: (historisiert) Abnahme Data Steward Datenraum Archivierung
           #icon: inbox
           order: 999640
           group: PUBLIC
         ARCHIVEMETA:
-          label: Archiviert
-          labelEn: Published
+          label:
+            de: Archiviert
           icon: inbox
           order: 660
           group: NOT_PUBLIC
         ARCHIVEKDS:
-          label: Archivierung Kantonaler Data Steward
-          labelEn: Published
+          label:
+            de: Archivierung Kantonaler Data Steward
           icon: inbox
           order: 680
           group: PUBLIC
 
 ##### Status aus Standard Workflow d. #####
         WORKING:
-          label: Entwurf
-          labelEn: Working
+          label:
+            de: Entwurf
           icon: wrench
           order: 0
           group: DRAFT
         SUBMITTED:
-          label: Abgestimmt
-          labelEn: Submitted
+          label:
+            de: Abgestimmt
           icon: scale-balanced
           order: 12
           group: DRAFT
         ACCEPTED:
-          label: Abgenommen
-          labelEn: Accepted
+          label:
+            de: Abgenommen
           icon: gavel
           order: 20
           group: DRAFT
         FINAL:
-          label: Finalisiert
-          labelEn: Final
+          label:
+            de: Finalisiert
           icon: badge-check
           order: 30
           group: NOT_PUBLIC
         PUBLISHED:
-          label: Öffentlich
-          labelEn: Published
+          label:
+            de: Öffentlich
           icon: circle-check
           order: 40
           group: PUBLIC
         PUBLISHEDDCC:
-          label: (historisiert) Veröffentlicht und von DCC abgenommen
-          labelEn: Published
+          label:
+            de: (historisiert) Veröffentlicht und von DCC abgenommen
           #icon: globe
           order: 99945
           group: PUBLIC
         INACTIVE:
-          label: Inaktiv
-          labelEn: Inactive
+          label:
+            de: Inaktiv
           icon: solid-do-not-enter
           order: 50
           group: NOT_PUBLIC
           inactive: true
         REJECTED:
-          label: Abgelehnt
-          labelEn: Rejected
+          label:
+            de: Abgelehnt
           icon: thumbs-down
           order: 60
           group: DRAFT
         REVIEWRELEASE:
-          label: Review Data Steward Datenrelease
+          label:
+            de: Review Data Steward Datenrelease
           icon: magnifying-glass
           order: 70
           group: DRAFT
@@ -444,35 +521,43 @@ Asset:
 Rule:
   groups:
     SPECIALS:
-      label: Weitere Informationen
+      label:
+        de: Weitere Informationen
       icon: memo-pad
       order: 10
   properties:
     stereotype:
-      label: Transformationstyp
+      label:
+        de: Transformationstyp
       literals:
         ONE2ONE:
-          label: 1:1-Mapping
+          label:
+            de: 1:1-Mapping
           order: 10
           icon: clone
         FIX:
-          label: Fixwert
+          label:
+            de: Fixwert
           order: 20
           icon: lock
         DESCRIBED:
-          label: wie beschrieben
+          label:
+            de: wie beschrieben
           order: 30
           icon: note-sticky
         JOIN:
-          label: Join
+          label:
+            de: Join
           order: 40
           icon: comments
         FILTER:
-          label: Filter
+          label:
+            de: Filter
           order: 50
           icon: filter
         AGGREGATION:
-          label: Aggregation
+          label:
+            de: Aggregation
           order: 60
           icon: merge
 
@@ -483,88 +568,118 @@ Deployment:
     qualifier:
       literals:
         SPOT:
-          label: Single Point of Truth
-          labelEn: Single Point of Truth
+          label:
+            de: Single Point of Truth
+            en: Single Point of Truth
         GOLD:
-          label: Golden Source
-          labelEn: golden record
+          label:
+            de: Golden Source
+            en: golden record
         FILTER:
-          label: Filter
-          labelEn: Filter
+          label:
+            de: Filter
+            en: Filter
         BER:
-          label: Berechnungsbasis
-          labelEn: Calculation basis
+          label:
+            de: Berechnungsbasis
+            en: Calculation basis
         SPEZ2:
-          label: Verwendet in
+          label:
+            de: Verwendet in
+            en: used in
         DERIVED:
-          label: abgeleitet von
-          labelEn: derived from
+          label:
+            de: abgeleitet von
+            en: derived from
         available_at:
-          label: Verfügbar in
-          labelEn: Available at
+          label:
+            de: Verfügbar in
+            en: Available at
         managed_in:
-          label: Verwaltet in
-          labelEn: Managed in
+          label:
+            de: Verwaltet in
+            en: Managed in
 
 
 #070 - PERSONEN, BENUTZER, ROLLEN, POSTEN
 Person:
   groups:
     PERSON_STATE_CALENDAR:
-      label: Staatskalender
+      label:
+        de: Staatskalender
       icon: memo-pad
       order: 80
 
   properties:
     email:
-      label: E-Mail (bitte leer lassen)
+      label:
+        de: E-Mail (bitte leer lassen)
     telephone:
-      label: Telefon (bitte leer lassen)
+      label:
+        de: Telefon (bitte leer lassen)
     url:
-      label: Kontaktseite (bitte leer lassen)
+      label:
+        de: Kontaktseite (bitte leer lassen)
   customProperties:
     email_custom_property:
-      label: E-Mail-Adresse # E-Mail
-      order: 1
-      width: 2
+      label:
+        de: E-Mail-Adresse # E-Mail
+      layout:
+        width: 12
+        position: 1
     phone:
-      label: Telefon-Nr. #Telefon
-      order: 2
-      width: 2
+      label:
+        de: Telefon-Nr. #Telefon
+      layout:
+        width: 12
+        position: 2
       baseType: TEXT
     teams:
-      label: Teams-Chat #Teams
-      order: 3
-      width: 2
+      label:
+        de: Teams-Chat #Teams
+      layout:
+        width: 12
+        position: 3
       baseType: TEXT
     state_calendar_website:
-      label: Kontaktseite im Staatskalender #Kontaktseite
-      order: 4
-      width: 2
+      label:
+        de: Kontaktseite im Staatskalender #Kontaktseite
+      layout:
+        width: 12
+        position: 4
       baseType: TEXT
     sk_person_id:
-      label: Person-ID
+      label:
+        de: Person-ID
       group: PERSON_STATE_CALENDAR
       baseType: STRING
-      title: Person-ID im Staatskalender (der letzte Teil der URL https://staatskalender.bs.ch/person/c056392e5fc842e4a92ddacc8580db58)
-      width: 1
-      order: 80
+      title:
+        de: Person-ID im Staatskalender (der letzte Teil der URL https://staatskalender.bs.ch/person/c056392e5fc842e4a92ddacc8580db58)
+      layout:
+        width: 6
+        position: 80
     facade_api_permissions:
-      label: Facade-API Berechtigungen
-      title: Die Berechtigungen welche der Access Key dieses Benutzers in der Facade API besitzt
+      label:
+        de: Facade-API Berechtigungen
+      title:
+        de: Die Berechtigungen welche der Access Key dieses Benutzers in der Facade API besitzt
       cardinality: MANY
       literals:
         QUERY:
-          label: Query-Abfragen
+          label:
+            de: Query-Abfragen
           order: 1
         UPDATE_LAST_UPDATE_DS:
-          label: Letzte Aktualisierung-Feld eines Assets als Data Steward aktualisieren
+          label:
+            de: Letzte Aktualisierung-Feld eines Assets als Data Steward aktualisieren
           order: 2
 
   customFunctions:
     openStaatskalender:
-      label: Person im Staatskalender anzeigen
-      title: Öffnet die Seite dieser Person im Staatskalender.
+      label:
+        de: Person im Staatskalender anzeigen
+      title:
+        de: Öffnet die Seite dieser Person im Staatskalender.
       icon: external-link
       href: "https://staatskalender.bs.ch/person/${this.sk_person_id}"
 
@@ -635,36 +750,47 @@ Role:
 Post:
   groups:
     POST_STATE_CALENDAR:
-      label: Staatskalender
+      label:
+        de: Staatskalender
       icon: memo-pad
       order: 80
 
   customProperties:
     sk_membership_id:
-      label: Mitgliedschaft-ID
+      label:
+        de: Mitgliedschaft-ID
       baseType: STRING
-      title: Mitgliedschaft-ID aus Staatskalender (der letzte Teil der URL https://staatskalender.bs.ch/membership/6503d554f7ef46fd9b0775edb54bf1f2)
-      width: 1
-      order: 1
+      title:
+        de: Mitgliedschaft-ID aus Staatskalender (der letzte Teil der URL https://staatskalender.bs.ch/membership/6503d554f7ef46fd9b0775edb54bf1f2)
+      layout:
+        width: 6
+        position: 1
       group: POST_STATE_CALENDAR
 
     sk_second_membership_id:
-      label: Zweite Mitgliedschaft-ID
+      label:
+        de: Zweite Mitgliedschaft-ID
       baseType: STRING
-      title: Mitgliedschaft-ID aus Staatskalender (z.B. bei Co-Präsidium)
-      width: 1
-      order: 2
+      title:
+        de: Mitgliedschaft-ID aus Staatskalender (z.B. bei Co-Präsidium)
+      layout:
+        width: 6
+        position: 2
       group: POST_STATE_CALENDAR
 
   customFunctions:
     viewMembershipDetails:
-      label: Mitgliedschaft im Staatskalender anzeigen
-      title: Öffnet die Seite der verlinkten Mitgliedschaft im Staatskalender.
+      label:
+        de: Mitgliedschaft im Staatskalender anzeigen
+      title:
+        de: Öffnet die Seite der verlinkten Mitgliedschaft im Staatskalender.
       icon: external-link
       href: "https://staatskalender.bs.ch/membership/${this.sk_membership_id}"
 
     viewMembershipDetailsSecond:
-      label: Zweite Mitgliedschaft im Staatskalender anzeigen
-      title: Öffnet die Seite der verlinkten zweiten Mitgliedschaft im Staatskalender.
+      label:
+        de: Zweite Mitgliedschaft im Staatskalender anzeigen
+      title:
+        de: Öffnet die Seite der verlinkten zweiten Mitgliedschaft im Staatskalender.
       icon: external-link
       href: "https://staatskalender.bs.ch/membership/${this.sk_second_membership_id}"

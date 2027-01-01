@@ -1,5 +1,6 @@
 # Kennzahlen
 
 MeasuresCatalog:
-  label: Kennzahlenverzeichnis
+  label:
+    de: Kennzahlenverzeichnis | Kennzahlenverzeichnisse
   icon: chart-mixed
